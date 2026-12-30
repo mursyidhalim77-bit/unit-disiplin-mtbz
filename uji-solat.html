@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Ujian waktu solat</title><pre id="o">memuat</pre><script>
+(async()=>{const o=document.getElementById('o'),w=t=>o.textContent+='\n'+t;
+try{const r=await fetch('https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=today&zone=PRK02');w('jakim ok '+JSON.stringify((await r.json()).prayerTime[0]))}catch(e){w('jakim gagal '+e.message)}
+const K=['fajr','syuruk','dhuhr','asr','maghrib','isha'],S=K.map(()=>[]);let up=[];
+try{for(let m=1;m<=12;m++){const j=await (await fetch('https://api.waktusolat.app/v2/solat/PRK02?year=2027&month='+m)).json();up.push(j.prayers.length+':'+j.last_updated);j.prayers.forEach(p=>K.forEach((k,i)=>S[i].push(Math.round((p[k]+28800)%86400/60))))}
+w('api ok '+up.join(' '));S.forEach((a,i)=>w(K[i]+' '+a[0]+' '+a.slice(1).map((x,j)=>{const d=x-a[j]+13;return d<0||d>25?'?':String.fromCharCode(97+d)}).join('')))}catch(e){w('api gagal '+e.message)}w('SELESAI')})()</script>
