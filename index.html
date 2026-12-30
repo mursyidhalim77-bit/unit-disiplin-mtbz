@@ -136,7 +136,7 @@ let bz=false;
 async function login(mod){if(bz)return;const nama=$('#nama').value.trim(),pin=$('#pin').value.trim(),er=$('#ferr');
  if(mod==='guru'&&!nama){er.textContent='Isi nama guru dahulu.';return $('#nama').focus()}if(!pin){er.textContent='Isi PIN guru.';return $('#pin').focus()}
  bz=true;er.textContent='Menyemak…';bunyi();
- try{const d=await srv('masuk',pin,mod);A.nama=nama||A.nama||'';A.mod=mod;er.textContent='';$('#pin').value='';terima(d);if(mod==='pagar')try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}papar();if(!Object.keys(M).length)toast('Senarai pelajar masih kosong. Admin perlu tekan Segerakkan aplikasi.');kirim()}
+ try{const d=await srv('masuk',pin,mod);A.nama=nama||A.nama||'';A.mod=mod;er.textContent='';$('#pin').value='';terima(d);if(mod==='pagar')try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}papar();if(!Object.keys(M).length)toast('Senarai pelajar masih kosong. Admin perlu tekan Refresh.');kirim()}
  catch(e){er.textContent=PESAN[kod(e)]||'Tidak dapat menyambung. Semak internet.'}bz=false}
 $('#fm').onsubmit=e=>{e.preventDefault();login('guru')};$('#bp').onclick=()=>login('pagar');
 function logKeluar(){kamTutup();S=[];tulis('mtbz-saya',S);murid=[];tutupB();tab('h');$('#undo').hidden=true;A={nama:A.nama};tulis('mtbz-guru',A);papar()}
