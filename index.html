@@ -48,6 +48,9 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2
 @media (orientation:landscape){#pagar .t{grid-template-columns:auto auto;gap:6vmin;justify-content:center}#pagar .ar{max-width:52vmin;text-align:start;font-size:6vmin}}
 dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::backdrop{background:rgb(5 12 30/.7)}dialog .d{display:flex;gap:8px;margin-top:14px}dialog .d .btn{flex:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.kd label.f{display:block;font-weight:600;margin:14px 0 6px}.kd select{width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit}.trk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trk input{padding:10px;-webkit-appearance:none;appearance:none}
+#hasR:empty{margin:0!important}#undoB{white-space:nowrap}.nota{margin:0 0 16px}.dp2{display:grid;gap:12px}.dp2 button{min-height:84px;border:0;border-radius:18px;color:#fff;font-size:20px;font-weight:800;background:var(--red)}.dp2 button:last-child{background:var(--ok)}#mur+.dp2{margin-top:16px}
+.hits [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}#nmB h3{font-size:16px;margin:16px 0 0}#borang .mr:last-child{border:0}
 </style></head><body>
 
 <div id="masuk" hidden><form id="fm" autocomplete="off">
@@ -64,23 +67,34 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::ba
   <section id="v-h"><button class="besar" id="imbasH">Imbas kehadiran</button><div id="kH"></div><div id="hasH" aria-live="polite"></div>
    <div class="m atau">Tiada kad? Cari nama atau pilih kelas</div><input class="cari" id="cH" placeholder="Cari nama pelajar…" aria-label="Cari nama pelajar"><div id="hH"></div></section>
   <section id="v-r" hidden>
-   <div id="pilih"><button class="btn" id="balik" hidden style="margin-bottom:12px">Kembali ke borang</button><button class="besar" id="imbasR">Imbas kad pelajar</button><div id="kR"></div><div id="hasR" aria-live="polite"></div>
-    <div class="m atau">atau cari nama, atau pilih kelas</div><input class="cari" id="cR" placeholder="Cari nama pelajar…" aria-label="Cari nama pelajar"><div id="hR"></div></div>
-   <div class="kd" id="borang" hidden><div id="mur"></div><button class="btn lagi" id="lagi">Tambah pelajar lain</button>
-    <div class="dua"><button id="jk" aria-pressed="true">Kesalahan</button><button id="jb" aria-pressed="false">Kebaikan</button></div>
+   <div id="pilih"><div id="hasR" aria-live="polite" style="margin-bottom:16px"></div>
+    <div class="dp2"><button id="pK">Kesalahan pelajar</button><button id="pB">Kebaikan pelajar</button></div>
+    <div class="m atau">atau imbas kad dahulu</div><button class="besar" id="imbasR">Imbas kad pelajar</button><div id="kR"></div></div>
+   <div class="kd" id="borang" hidden><div id="mur"></div>
+    <div class="dp2" id="pj"><button id="qK">Kesalahan pelajar</button><button id="qB">Kebaikan pelajar</button></div>
+    <div id="isiB"><div class="dua"><button id="jk" aria-pressed="true">Kesalahan</button><button id="jb" aria-pressed="false">Kebaikan</button></div>
     <div id="pk"></div>
-    <label for="kom"><b>Komen</b> <span class="m">Boleh dibaca oleh ibu bapa. Jangan sebut nama pelajar lain.</span></label><textarea id="kom" rows="3" maxlength="300" style="margin-top:6px"></textarea></div>
+    <div id="siapaB"><label class="f" for="kls">Kelas</label><select id="kls"></select><div id="nmB"></div></div>
+    <label class="f" for="kom">Komen <span class="m" style="font-weight:400">(jika perlu)</span></label><textarea id="kom" rows="3" maxlength="300"></textarea><p class="m" style="margin:6px 0 0">Komen boleh dibaca oleh ibu bapa. Jangan sebut nama pelajar lain.</p></div></div>
   </section>
+  <section id="v-g" hidden><div class="kd nota"><b>Kehadiran guru</b><div class="m">Imbas kad guru di tablet sekolah semasa masuk dan semasa balik.</div></div>
+   <form class="kd" id="fc" style="margin-top:18px"><h2>Tidak hadir atau bercuti</h2>
+    <label class="f" for="cg">Nama guru</label><select id="cg"></select>
+    <label class="f">Sebab</label><div class="ch" id="csb" style="margin:0"></div>
+    <div class="trk"><div><label class="f" for="cd">Dari</label><input type="date" id="cd"></div><div><label class="f" for="ch">Hingga</label><input type="date" id="ch"></div></div>
+    <label class="f" for="cn">Catatan <span class="m" style="font-weight:400">(jika perlu)</span></label><textarea id="cn" rows="2" maxlength="300"></textarea>
+    <button class="btn pri" style="width:100%;margin-top:14px">Hantar</button></form></section>
   <section id="v-s" hidden><h2>Rekod saya hari ini</h2><div id="sy"></div>
    <div id="psg" class="kd" style="margin-bottom:20px" hidden><h2>Letak ikon di skrin utama</h2><p class="m" id="psgT" style="margin:0 0 12px"></p><button class="btn pri" id="psgB" hidden>Pasang aplikasi</button></div>
    <button class="btn" id="keluar">Log keluar</button></section>
   <div id="gam" hidden style="margin-top:18px"><label class="btn" for="gmb" style="display:inline-flex;align-items:center">Ambil gambar kad</label><input class="amb" id="gmb" type="file" accept="image/*" capture="environment"> <span class="m">Jika kamera tidak dapat membaca kad.</span></div>
  </main>
- <div id="undo" hidden><span id="undoT" role="status"></span><button id="undoB">Batal</button></div>
+ <div id="undo" hidden><span id="undoT" role="status"></span><button id="undoB">Batal rekod</button></div>
  <div class="hb" id="hb" hidden><div><button class="btn pri" id="hantarB">Hantar</button><button class="btn" id="batalB">Batal</button></div></div>
  <nav class="nav tabs" id="nav"><div role="tablist">
   <button role="tab" data-v="h" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12l3 3 5-6"/></svg>Kehadiran</button>
-  <button role="tab" data-v="r" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Rekod pelajar</button>
+  <button role="tab" data-v="r" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Pelajar</button>
+  <button role="tab" id="tG" data-v="g" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Guru</button>
   <button role="tab" data-v="s" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Rekod saya</button></div></nav></div>
 
 <div id="pagar" hidden><div class="a"><span class="lg"></span><h1 id="psek"></h1><div id="jam"></div></div>
@@ -99,7 +113,7 @@ const SIKAP=['Jujur','Amanah','Bersopan santun','Hormat guru','Rajin berusaha','
 const baca=(k,z)=>{try{return JSON.parse(localStorage.getItem(k))??z}catch(e){return z}},tulis=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 /* A: sesi peranti, Q: rekod yang belum sampai ke pelayan, M: pelajar mengikut ID, T: kehadiran hari ini */
 /* S: rekod yang dibuat guru ini pada peranti ini hari ini sahaja */
-let A=baca('mtbz-guru',{}),Q=baca('mtbz-baris',[]),S=baca('mtbz-saya',[]),M={},T={},hari='';
+let A=baca('mtbz-guru',{}),Q=baca('mtbz-baris',[]),S=baca('mtbz-saya',[]),GM={},GT={},M={},T={},hari='';
 const srv=async(f,...a)=>{if(!window.API)throw new Error('BELUM');const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
  try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f,a}),signal:c.signal})).json();if(r.ralat)throw new Error(r.ralat);return r.d}finally{clearTimeout(t)}};
 const kod=e=>(/PIN_SEMULA|PIN_LALAI|PIN_SALAH|TUNGGU|BELUM/.exec(String(e&&e.message||e))||[''])[0];
@@ -108,13 +122,13 @@ const kini=()=>new Date(Date.now()+(A.beza||0)+288e5).toISOString(),tkh=()=>kini
 const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),2800)};
 const idBaru=()=>Date.now().toString(36)+[...crypto.getRandomValues(new Uint8Array(6))].map(n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
 
-function terima(d,t){A.beza=d.kini-Date.now();A.pelajar=d.pelajar;A.lewat=d.lewat;A.sekolah=d.sekolah;if(d.token)A.token=d.token;
- hari=d.hari;T={...d.hadir};Q.filter(o=>o.jenis==='Kehadiran'&&o.tarikh===hari).forEach(o=>{if(!T[o.sid])T[o.sid]=[o.masa>=A.lewat?'L':'H',o.masa]});tulis('mtbz-guru',A);sedia();senarai()}
-function sedia(){M=Object.fromEntries((A.pelajar||[]).map(r=>[r[0],{id:r[0],nama:r[1],kelas:r[2]}]));$('#psek').textContent=A.sekolah||'';bilang()}
-function bilang(){if(hari!==tkh()){hari=tkh();T={}}const n=Object.keys(T).filter(i=>M[i]).length;$('#bil').textContent=n+' / '+Object.keys(M).length+' sudah sampai';
+function terima(d,t){A.beza=d.kini-Date.now();A.pelajar=d.pelajar;A.guru=d.guru;A.lewat=d.lewat;A.sekolah=d.sekolah;if(d.token)A.token=d.token;
+ hari=d.hari;T={...d.hadir};GT={...d.hadirGuru};Q.filter(o=>o.gid&&o.tarikh===hari).forEach(o=>{if(o.jenis==='Guru masuk'){if(!GT[o.gid])GT[o.gid]=[o.masa,'']}else if(o.jenis==='Guru balik')GT[o.gid]=[(GT[o.gid]||[o.masa])[0],o.masa]});Q.filter(o=>o.jenis==='Kehadiran'&&o.tarikh===hari).forEach(o=>{if(!T[o.sid])T[o.sid]=[o.masa>=A.lewat?'L':'H',o.masa]});tulis('mtbz-guru',A);sedia();senarai()}
+function sedia(){$('#tG').hidden=!A.guru;GM=Object.fromEntries((A.guru||[]).map(r=>[r[0],{id:r[0],nama:r[1]}]));senaraiG();M=Object.fromEntries((A.pelajar||[]).map(r=>[r[0],{id:r[0],nama:r[1],kelas:r[2]}]));$('#psek').textContent=A.sekolah||'';bilang()}
+function bilang(){if(hari!==tkh()){hari=tkh();T={};GT={}}const n=Object.keys(T).filter(i=>M[i]).length;$('#bil').textContent=n+' / '+Object.keys(M).length+' sudah sampai';
  document.querySelectorAll('[data-gar]').forEach(x=>x.textContent=Q.length?Q.length+' rekod menunggu internet':'Semua rekod sudah dihantar');
  $('#st').hidden=!Q.length;$('#st').textContent=Q.length+' belum dihantar';$('#st').className='tg';if(!$('#v-s').hidden)lukisS()}
-function papar(){$('#masuk').hidden=!!A.token;$('#guru').hidden=!(A.token&&A.mod!=='pagar');$('#pagar').hidden=!(A.token&&A.mod==='pagar');$('#siapa').textContent=A.nama||'';if(A.token){sedia();senarai();pasang();if(A.mod==='pagar')mulaPagar()}else{$('#nama').value=A.nama||''}}
+function papar(){kosongC();$('#masuk').hidden=!!A.token;$('#guru').hidden=!(A.token&&A.mod!=='pagar');$('#pagar').hidden=!(A.token&&A.mod==='pagar');$('#siapa').textContent=A.nama||'';if(A.token){sedia();senarai();pasang();if(A.mod==='pagar')mulaPagar()}else{$('#nama').value=A.nama||''}}
 
 /* ---- masuk ---- */
 const PESAN={BELUM:'Aplikasi belum disambungkan. Hubungi guru disiplin.',PIN_SALAH:'PIN salah. Cuba lagi.',TUNGGU:'Terlalu banyak cubaan. Tunggu 10 minit.',PIN_LALAI:'PIN asal belum ditukar. Tukar PIN guru dalam fail Rekod guru, tab Tetapan, sel B1 (sekurang-kurangnya 6 digit).'};
@@ -133,11 +147,11 @@ let sibuk=false;
 /* tg: rekod ditahan sebentar supaya guru sempat menekan Batal */
 const sedia_=()=>Q.filter(o=>!(o.tg>Date.now()&&o.tg<Date.now()+2e4));
 async function kirim(){if(sibuk||!sedia_().length||!A.token)return;sibuk=true;
- try{let a;while((a=sedia_().slice(0,50)).length){a.forEach(o=>{o.jln=1});const r=await srv('hantar',A.token,a.map(({tg,jln,...o})=>o)),x=new Set([...r.siap,...r.tolak]);if(!x.size)break;if(r.tolak.length){S.forEach(o=>{if(r.tolak.includes(o.id))o.x=1});tulis('mtbz-saya',S)}if(r.tolak.length)toast(r.tolak.length+' rekod ditolak. Pelajar mungkin sudah tiada dalam senarai.');Q=Q.filter(o=>!x.has(o.id));tulis('mtbz-baris',Q);bilang()}}
+ try{let a;while((a=sedia_().slice(0,50)).length){a.forEach(o=>{o.jln=1});const r=await srv('hantar',A.token,a.map(({tg,jln,...o})=>o)),x=new Set([...r.siap,...r.tolak]);if(!x.size)break;if(r.tolak.length){S.forEach(o=>{if(r.tolak.includes(o.id))o.x=1});tulis('mtbz-saya',S)}if(r.tolak.length)toast(r.tolak.length+' rekod ditolak. Nama mungkin sudah tiada dalam senarai.');Q=Q.filter(o=>!x.has(o.id));tulis('mtbz-baris',Q);bilang()}}
  catch(e){if(kod(e)==='PIN_SEMULA'){logKeluar();$('#ferr').textContent='PIN telah ditukar. Masuk semula.'}}sibuk=false;bilang()}
 const TAHAN=7000;
 function tambah(o,tahan){const b={id:idBaru(),tarikh:tkh(),masa:msa(),guru:A.nama||'',komen:'',...o};if(tahan){b.tg=Date.now()+TAHAN;setTimeout(kirim,TAHAN+100)}Q.push(b);tulis('mtbz-baris',Q);
- if(A.mod!=='pagar'){S=S.filter(x=>x.tarikh===b.tarikh);S.push({id:b.id,tarikh:b.tarikh,masa:b.masa,sid:b.sid,jenis:b.jenis,butiran:b.butiran||''});tulis('mtbz-saya',S)}bilang();if(!tahan)kirim();return b.id}
+ if(A.mod!=='pagar'){S=S.filter(x=>x.tarikh===b.tarikh);S.push({id:b.id,tarikh:b.tarikh,masa:b.masa,sid:b.sid,gid:b.gid,jenis:b.jenis,butiran:b.butiran||''});tulis('mtbz-saya',S)}bilang();if(!tahan)kirim();return b.id}
 /* batal: hanya selagi rekod belum mula dihantar */
 let undoI=[],undoP=0;
 function tawar(t,ids){undoI=ids;$('#undoT').textContent=t;$('#undo').hidden=false;$('#toast').classList.remove('on');clearTimeout(undoP);undoP=setTimeout(()=>$('#undo').hidden=true,TAHAN-300)}
@@ -164,59 +178,85 @@ const cari=c=>M[String(c).trim().replace('RDQ:','')];
 /* kehadiran: pulangkan status untuk dipaparkan */
 function hadir(p,tahan){bilang();const l=T[p.id];if(l)return {s:'S',t:'Sudah diimbas',m:l[1]};const m=msa(),s=m>=A.lewat?'L':'H';T[p.id]=[s,m];const id=tambah({sid:p.id,jenis:'Kehadiran',masa:m},tahan);return {id,s,t:s==='L'?'Lewat':'Hadir',m}}
 
+/* kad guru bermula dengan GDQ:. Imbasan pertama = masuk; selepas sejam = balik (imbasan terakhir dikira) */
+const cariG=c=>/^GDQ:/.test(String(c).trim())?GM[String(c).trim().slice(4)]||null:undefined,mnt=m=>+m.slice(0,2)*60+ +m.slice(3);
+function hadirG(g){bilang();const l=GT[g.id],m=msa();if(!l){GT[g.id]=[m,''];tambah({gid:g.id,jenis:'Guru masuk',masa:m});return {s:'H',t:'Masuk',m}}
+ if(l[1]?mnt(m)-mnt(l[1])<5:mnt(m)-mnt(l[0])<60)return {s:'S',t:l[1]?'Masa balik sudah direkod':'Masa masuk sudah direkod',m:l[1]||l[0]};
+ GT[g.id]=[l[0],m];tambah({gid:g.id,jenis:'Guru balik',masa:m});return {s:'H',t:'Balik',m}}
+
 /* ---- paparan guru ---- */
 let arahG='environment';
 const hasil=(q,s,a,b)=>$(q).innerHTML=`<div class="has ${s}"><b>${esc(a)}</b>${esc(b)}</div>`;
 function hG(p){if(!p){bip('X');return hasil('#hasH','X','Kad tidak dikenali','Kod ini bukan kad pelajar dalam senarai.')}const r=hadir(p);bip(r.s);hasil('#hasH',r.s,p.nama,p.kelas+' · '+r.t+' · '+r.m)}
-const mulaH=async()=>{$('#imbasH').hidden=true;if(!await kamBuka('#kH',arahG,c=>hG(cari(c)),true))$('#imbasH').hidden=false;else $('#imbasH').hidden=true};
-const rG=c=>{const p=cari(c);if(!p){bip('X');return hasil('#hasR','X','Kad tidak dikenali','Kod ini bukan kad pelajar dalam senarai.')}bip('H');kamTutup();buka(p)};
+const bukanG=q=>{bip('X');hasil(q,'X','Ini kad guru','Kad guru hanya boleh diimbas di tablet sekolah.')};
+const iH=c=>cariG(c)===undefined?hG(cari(c)):bukanG('#hasH');
+const mulaH=async()=>{$('#imbasH').hidden=true;if(!await kamBuka('#kH',arahG,iH,true))$('#imbasH').hidden=false;else $('#imbasH').hidden=true};
+const rG=c=>{if(cariG(c)!==undefined)return bukanG('#hasR');const p=cari(c);if(!p){bip('X');return hasil('#hasR','X','Kad tidak dikenali','Kod ini bukan kad pelajar dalam senarai.')}bip('H');kamTutup();buka(p)};
 const mulaR=async()=>{if(await kamBuka('#kR',arahG,rG,true))$('#imbasR').hidden=true};
 $('#imbasH').onclick=mulaH;$('#imbasR').onclick=mulaR;
 $('.isi').addEventListener('click',e=>{if(e.target.closest('[data-kt]'))kamTutup();if(e.target.closest('[data-kx]')){arahG=arahG==='user'?'environment':'user';$('#v-r').hidden?mulaH():mulaR()}});
-function tab(v){kamTutup();$('#toast').classList.remove('on');$('#gam').hidden=true;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));['h','r','s'].forEach(x=>$('#v-'+x).hidden=x!==v);if(v==='s')lukisS();else senarai();scrollTo(0,0)}
+function tab(v){kamTutup();$('#toast').classList.remove('on');$('#gam').hidden=true;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));['h','r','g','s'].forEach(x=>$('#v-'+x).hidden=x!==v);if(v==='s')lukisS();else senarai();scrollTo(0,0)}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.v));
 /* cari nama, atau buka satu kelas */
-const klsB={cH:'',cR:''};
+const klsB={cH:''},susun=()=>{const n={};Object.values(M).forEach(p=>n[p.kelas]=(n[p.kelas]||0)+1);return Object.keys(n).sort((a,b)=>(/^\d/.test(b)-/^\d/.test(a))||a.localeCompare(b)).map(x=>[x,n[x]])};
 /* pada tab kehadiran, tanda hanya pelajar yang direkod oleh guru ini sendiri */
 function hG2(p){const r=hadir(p,true);bip(r.s);if(r.s==='S')toast(p.nama+': sudah direkod pada '+r.m);else tawar(p.nama+' · '+r.t+' · '+r.m,[r.id]);senarai()}
-function senarai(){[['cH','#hH'],['cR','#hR']].forEach(([c,h])=>{const q=$('#'+c).value.trim().toLowerCase(),semua=Object.values(M),k=klsB[c],sd=new Set(c==='cH'?S.filter(o=>o.jenis==='Kehadiran'&&o.tarikh===tkh()).map(o=>o.sid):[]);
+function senarai(){[['cH','#hH']].forEach(([c,h])=>{const q=$('#'+c).value.trim().toLowerCase(),semua=Object.values(M),k=klsB[c],sd=new Set(S.filter(o=>o.jenis==='Kehadiran'&&o.tarikh===tkh()).map(o=>o.sid));
  const br=(a,kl)=>`<div class="hits">${a.map(p=>`<button data-i="${esc(p.id)}"${sd.has(p.id)?' class="sd"':''}><b>${esc(p.nama)}</b>${kl?` <span class="m">${esc(p.kelas)}</span>`:''}</button>`).join('')}</div>`;let o='';
  if(q.length>1){const a=semua.filter(p=>(p.nama+' '+p.kelas).toLowerCase().includes(q)).slice(0,12);o=a.length?br(a,1):'<p class="m">Tiada padanan. Semak ejaan nama.</p>'}
  else if(k&&semua.some(p=>p.kelas===k))o=`<div class="kp"><h2>${esc(k)}</h2><button class="btn" data-semua>Semua kelas</button></div>`+br(semua.filter(p=>p.kelas===k));
- else{const n={};semua.forEach(p=>n[p.kelas]=(n[p.kelas]||0)+1);o=`<div class="kls">${Object.keys(n).sort((a,b)=>(/^\d/.test(b)-/^\d/.test(a))||a.localeCompare(b)).map(x=>`<button data-k="${esc(x)}">${esc(x)}<span class="m">${n[x]} pelajar</span></button>`).join('')}</div>`}
+ else o=`<div class="kls">${susun().map(([x,n])=>`<button data-k="${esc(x)}">${esc(x)}<span class="m">${n} pelajar</span></button>`).join('')}</div>`;
  $(h).innerHTML=o})}
-[['cH','#hH',hG2],['cR','#hR',p=>{kamTutup();buka(p)}]].forEach(([c,h,f])=>{$('#'+c).oninput=senarai;
+[['cH','#hH',hG2]].forEach(([c,h,f])=>{$('#'+c).oninput=senarai;
  $(h).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!=null){klsB[c]=b.dataset.k;return senarai()}if('semua' in b.dataset){klsB[c]='';return senarai()}const p=M[b.dataset.i];$('#'+c).value='';senarai();if(p)f(p)}});
+/* guru tidak hadir atau bercuti */
+const SEBAB=['Cuti sakit (MC)','Cuti tahunan','Cuti kecemasan','Urusan rasmi atau kursus','Lain-lain'];let sbb='';
+const trM=t=>t.slice(8)+'/'+t.slice(5,7)+'/'+t.slice(0,4);
+function lukisC(){$('#csb').innerHTML=SEBAB.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===sbb}">${esc(c)}</button>`).join('')}
+function senaraiG(){const e=$('#cg'),v=e.value,g=Object.values(GM),n=(A.nama||'').trim().toLowerCase(),d=g.find(x=>x.nama.toLowerCase()===n);e.innerHTML='<option value="">'+(g.length?'Pilih nama':'Senarai guru belum ada')+'</option>'+g.map(x=>`<option value="${esc(x.id)}">${esc(x.nama)}</option>`).join('');e.value=GM[v]?v:d?d.id:''}
+function kosongC(){sbb='';$('#cn').value='';$('#cd').value=$('#ch').value=tkh();lukisC()}
+$('#csb').onclick=e=>{const b=e.target.closest('[data-c]');if(b){sbb=b.dataset.c;lukisC()}};
+$('#cd').onchange=()=>{if(!$('#ch').value||$('#ch').value<$('#cd').value)$('#ch').value=$('#cd').value};
+$('#fc').onsubmit=e=>{e.preventDefault();const g=GM[$('#cg').value],a=$('#cd').value,z=$('#ch').value,k=$('#cn').value.trim();if(!g)return toast('Pilih nama guru dahulu.');if(!sbb)return toast('Pilih sebab dahulu.');if(!a||!z)return toast('Isi tarikh dahulu.');if((new Date(tkh())-new Date(a))/864e5>30)return toast('Tarikh Dari tidak boleh lebih 30 hari yang lalu.');if(z<a)return toast('Tarikh Hingga mesti selepas tarikh Dari.');
+ if(sbb==='Lain-lain'&&!k){toast('Tulis sebabnya dalam Catatan.');return $('#cn').focus()}
+ const b=sbb,t=a===z?trM(a):trM(a)+' hingga '+trM(z),id=tambah({gid:g.id,jenis:'Cuti guru',butiran:b,dari:a,hingga:z,komen:k},true);kosongC();bip('H');tawar(g.nama+' · '+b+' · '+t,[id])};
 /* rekod saya */
-function lukisS(){const a=S.filter(o=>o.tarikh===tkh()),q=new Set(Q.map(o=>o.id)),nm=o=>esc((M[o.sid]||{}).nama||o.sid),ks=o=>o.x?'<span class="ks x">Ditolak</span>':q.has(o.id)?'<span class="ks t">Menunggu</span>':'<span class="ks">Dihantar</span>';
+function lukisS(){const a=S.filter(o=>o.tarikh===tkh()),q=new Set(Q.map(o=>o.id)),nm=o=>esc((o.gid?GM[o.gid]:M[o.sid]||{})?.nama||o.sid||o.gid),ks=o=>o.x?'<span class="ks x">Ditolak</span>':q.has(o.id)?'<span class="ks t">Menunggu</span>':'<span class="ks">Dihantar</span>';
  const x=a.filter(o=>o.jenis!=='Kehadiran').reverse(),y=a.filter(o=>o.jenis==='Kehadiran').reverse();
- $('#sy').innerHTML=a.length?(x.length?`<div class="sy">${x.map(o=>`<div>${ks(o)}<b>${nm(o)}</b><div>${esc(o.jenis)}: ${esc(o.butiran)}</div><div class="m">${esc(o.masa)}</div></div>`).join('')}</div>`:'')+(y.length?`<h2>${y.length} kehadiran direkod</h2><div class="sy">${y.map(o=>`<div>${ks(o)}<b>${nm(o)}</b> <span class="m">${esc(o.masa)}</span></div>`).join('')}</div>`:''):'<p class="m" style="margin:0 0 20px">Belum ada rekod hari ini. Rekod yang anda hantar akan disenaraikan di sini sehingga tengah malam.</p>'}
+ $('#sy').innerHTML=a.length?(x.length?`<div class="sy">${x.map(o=>`<div>${ks(o)}<b>${nm(o)}</b><div>${esc(o.jenis)}${o.butiran?': '+esc(o.butiran):''}</div><div class="m">${esc(o.masa)}</div></div>`).join('')}</div>`:'')+(y.length?`<h2>${y.length} kehadiran pelajar direkod</h2><div class="sy">${y.map(o=>`<div>${ks(o)}<b>${nm(o)}</b> <span class="m">${esc(o.masa)}</span></div>`).join('')}</div>`:''):'<p class="m" style="margin:0 0 20px">Belum ada rekod hari ini. Rekod yang anda hantar akan disenaraikan di sini sehingga tengah malam.</p>'}
 /* pasang ikon */
 let psgE=null;const pasang=()=>{if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)return $('#psg').hidden=true;$('#psg').hidden=false;$('#psgB').hidden=!psgE;$('#psgT').textContent=psgE?'Buka aplikasi terus dari skrin utama telefon.':/iPhone|iPad/.test(navigator.userAgent)?'Dalam Safari, tekan butang Kongsi, kemudian Tambah ke Skrin Utama.':'Dalam Chrome, tekan menu tiga titik, kemudian Tambah ke skrin utama.'};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();psgE=e;pasang()});addEventListener('appinstalled',()=>{psgE=null;$('#psg').hidden=true});$('#psgB').onclick=async()=>{const e=psgE;psgE=null;if(e)await e.prompt();pasang()};
-$('#gmb').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!window.jsQR)return;const h=!$('#v-h').hidden;toast('Membaca kod QR…');let r=null;
+$('#gmb').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!window.jsQR)return;const h=$('#v-h').hidden?rG:iH;toast('Membaca kod QR…');let r=null;
  try{const im=await createImageBitmap(f);for(const mx of [1200,700,1800]){const k=Math.min(1,mx/Math.max(im.width,im.height)),w=Math.round(im.width*k),t=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=t;const x=c.getContext('2d');x.drawImage(im,0,0,w,t);r=jsQR(x.getImageData(0,0,w,t).data,w,t);if(r&&r.data)break}}catch(x){}
- if(!r||!r.data)return toast('Kod QR tidak dijumpai. Dekatkan kamera dan cuba lagi.');h?hG(cari(r.data)):rG(r.data)};
+ if(!r||!r.data)return toast('Kod QR tidak dijumpai. Dekatkan kamera dan cuba lagi.');h(r.data)};
 /* borang kesalahan dan kebaikan */
-let murid=[],jenis='Kesalahan',pilihan=new Set();
+let murid=[],jenis='',dariKad=false,pilihan=new Set();
 const cip=(a,k)=>`<div class="ch">${a.map(c=>`<button type="button" class="${k}" data-c="${esc(c)}" aria-pressed="${pilihan.has(c)}">${esc(c)}</button>`).join('')}</div>`;
 function lukis(){$('#jk').setAttribute('aria-pressed',jenis==='Kesalahan');$('#jb').setAttribute('aria-pressed',jenis==='Kebaikan');
  $('#pk').innerHTML=jenis==='Kesalahan'?'<h2>Kesalahan serius</h2>'+cip(SERIUS,'s')+'<h2>Kesalahan kurang serius</h2>'+cip(RINGAN,''):'<h2>Kebaikan</h2>'+cip(BAIK,'g')+'<h2>Sikap terpuji</h2>'+cip(SIKAP,'g');
  $('#kom').placeholder=jenis==='Kesalahan'?'cth. sudah ditegur dua kali minggu ini':'cth. menolong menyusun kerusi di dewan'}
-const borang=b=>{$('#pilih').hidden=b;$('#borang').hidden=!b;$('#hb').hidden=!b;$('#nav').hidden=b;$('#balik').hidden=b||!murid.length;if(b)$('#gam').hidden=true};
-function lukisM(){$('#mur').innerHTML=murid.map(p=>`<div class="mr"><div><div class="nm">${esc(p.nama)}</div><div class="m">${esc(p.kelas)}</div></div>${murid.length>1?`<button data-b="${esc(p.id)}" aria-label="Buang ${esc(p.nama)}">Buang</button>`:''}</div>`).join('');$('#hantarB').textContent=murid.length>1?'Hantar untuk '+murid.length+' pelajar':'Hantar'}
-$('#mur').onclick=e=>{const b=e.target.closest('[data-b]');if(b){murid=murid.filter(p=>p.id!==b.dataset.b);lukisM()}};
-function buka(p){if(!murid.length){pilihan=new Set();$('#kom').value='';lukis()}if(!murid.some(x=>x.id===p.id))murid.push(p);$('#hasR').innerHTML='';lukisM();borang(true);scrollTo(0,0)}
-function tutupB(){murid=[];borang(false);scrollTo(0,0)}
-$('#lagi').onclick=()=>{borang(false);senarai();scrollTo(0,0)};$('#balik').onclick=()=>{kamTutup();borang(true)};
-$('#jk').onclick=()=>{jenis='Kesalahan';pilihan=new Set();lukis()};$('#jb').onclick=()=>{jenis='Kebaikan';pilihan=new Set();lukis()};$('#batalB').onclick=tutupB;
+const borang=b=>{$('#pilih').hidden=b;$('#borang').hidden=!b;$('#hb').hidden=!b;$('#nav').hidden=b;if(b)$('#gam').hidden=true};
+/* dua jalan: pilih jenis dahulu lalu pilih kelas dan nama, atau imbas kad dahulu lalu pilih jenis */
+function lukisM(){$('#mur').innerHTML=dariKad?murid.map(p=>`<div class="nm">${esc(p.nama)}</div><div class="m">${esc(p.kelas)}</div>`).join(''):'';
+ $('#pj').hidden=!!jenis;$('#isiB').hidden=!jenis;$('#siapaB').hidden=dariKad;$('#hantarB').hidden=!jenis;$('#hantarB').textContent=murid.length>1?'Hantar untuk '+murid.length+' pelajar':'Hantar';if(!dariKad)lukisN()}
+function lukisN(){const k=$('#kls').value,ada=new Set(murid.map(p=>p.id)),b=a=>`<div class="hits">${a.map(p=>`<button type="button" data-i="${esc(p.id)}" aria-pressed="${ada.has(p.id)}">${esc(p.nama)}</button>`).join('')}</div>`,l=murid.filter(p=>p.kelas!==k);
+ $('#nmB').innerHTML=(k?`<label class="f">Nama pelajar <span class="m" style="font-weight:400">(boleh pilih lebih daripada seorang)</span></label>`+b(Object.values(M).filter(p=>p.kelas===k)):'')+(l.length?'<h3>Dipilih dari kelas lain</h3>'+b(l):'')}
+function mulaB(j,p){kamTutup();jenis=j;dariKad=!!p;murid=p?[p]:[];pilihan=new Set();$('#kom').value='';$('#hasR').innerHTML='';$('#kls').innerHTML='<option value="">Pilih kelas</option>'+susun().map(([x])=>`<option>${esc(x)}</option>`).join('');if(j)lukis();lukisM();borang(true);scrollTo(0,0)}
+const buka=p=>mulaB('',p);
+function tutupB(){murid=[];jenis='';dariKad=false;borang(false);scrollTo(0,0)}
+const setJ=j=>{if(j===jenis)return;jenis=j;pilihan=new Set();lukis();lukisM()};
+$('#pK').onclick=()=>mulaB('Kesalahan');$('#pB').onclick=()=>mulaB('Kebaikan');$('#qK').onclick=$('#jk').onclick=()=>setJ('Kesalahan');$('#qB').onclick=$('#jb').onclick=()=>setJ('Kebaikan');$('#batalB').onclick=tutupB;$('#kls').onchange=lukisM;
+$('#nmB').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=M[b.dataset.i];if(!p)return;murid=murid.some(x=>x.id===p.id)?murid.filter(x=>x.id!==p.id):[...murid,p];lukisM()};
 $('#pk').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(jenis==='Kesalahan')pilihan=new Set([c]);else pilihan.has(c)?pilihan.delete(c):pilihan.add(c);document.querySelectorAll('#pk [data-c]').forEach(x=>x.setAttribute('aria-pressed',pilihan.has(x.dataset.c)))};
-$('#hantarB').onclick=()=>{const k=$('#kom').value.trim();if(!murid.length)return;if(!pilihan.size)return toast('Pilih '+jenis.toLowerCase()+' dahulu.');if(pilihan.size===1&&pilihan.has('Lain-lain')&&!k){toast('Tulis butirannya dalam Komen.');return $('#kom').focus()}
- const b=(jenis==='Kesalahan'?[...pilihan]:[...BAIK,...SIKAP].filter(x=>pilihan.has(x))).join('; '),a=murid,id=a.map(p=>tambah({sid:p.id,jenis,butiran:b,komen:k},true)),n=a.length>1?a.length+' pelajar':a[0].nama;tutupB();senarai();bip('H');hasil('#hasR','H',n,jenis+' direkod: '+b.split('; ').join(', '));tawar(jenis+' direkod untuk '+n,id)};
+$('#hantarB').onclick=()=>{const k=$('#kom').value.trim();if(!jenis)return;const J=jenis;if(!pilihan.size){toast('Pilih '+J.toLowerCase()+' dahulu.');return $('#pk').scrollIntoView({block:'center'})}if(!murid.length)return toast($('#kls').value?'Pilih nama pelajar dahulu.':'Pilih kelas dan nama pelajar dahulu.');if(pilihan.size===1&&pilihan.has('Lain-lain')&&!k){toast('Tulis butirannya dalam Komen.');return $('#kom').focus()}
+ const b=(J==='Kesalahan'?[...pilihan]:[...BAIK,...SIKAP].filter(x=>pilihan.has(x))).join('; '),a=murid,id=a.map(p=>tambah({sid:p.id,jenis:J,butiran:b,komen:k},true)),n=a.length>1?a.length+' pelajar':a[0].nama;tutupB();senarai();bip('H');hasil('#hasR','H',n,J+' direkod: '+b.split('; ').join(', '));tawar(J+' direkod untuk '+n,id)};
 
 /* ---- tablet pagar ---- */
 let kepT=0;
-async function mulaPagar(){$('#arah').textContent='Tunjukkan kod QR pada kad kepada kamera';if(!await kamBuka('#kP',A.arah||'user',c=>pG(cari(c)),false)){$('#kP').innerHTML='<button class="besar" id="pm" style="padding:0 30px;color:#1b1918">Buka kamera</button>';$('#pm').onclick=mulaPagar;$('#arah').textContent='Kamera belum dibuka'}}
+async function mulaPagar(){$('#arah').textContent='Tunjukkan kod QR pada kad kepada kamera';if(!await kamBuka('#kP',A.arah||'user',pT,false)){$('#kP').innerHTML='<button class="besar" id="pm" style="padding:0 30px;color:#1b1918">Buka kamera</button>';$('#pm').onclick=mulaPagar;$('#arah').textContent='Kamera belum dibuka'}}
+const kepP=(s,h,ms)=>{bip(s);const k=$('#kep');k.className=s;k.innerHTML=h;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,ms)};
+function pT(c){const g=cariG(c);if(g===undefined)return pG(cari(c));if(!g)return pG(null);const x=hadirG(g);kepP(x.s,`<div class="st">${x.t==='Masuk'?'Selamat datang':x.t==='Balik'?'Selamat jalan':esc(x.t)}</div><div class="nm">${esc(g.nama)}</div><div class="kl">Guru · ${x.s==='S'?'':esc(x.t)+' · '}${esc(x.m)}</div>`,2400)}
 function pG(p){const r=p?hadir(p):{s:'X',t:'Kad tidak dikenali',m:''};bip(r.s);const k=$('#kep');k.className=r.s;k.innerHTML=p?`<div class="st">${esc(r.t)}</div><div class="nm">${esc(p.nama)}</div><div class="kl">${esc(p.kelas)} · ${esc(r.m)}</div>`:`<div class="st">${esc(r.t)}</div><div class="kl">Cuba sekali lagi atau jumpa guru bertugas.</div>`;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,p?2200:2600)}
 $('#tukar').onclick=()=>{A.arah=(A.arah||'user')==='user'?'environment':'user';tulis('mtbz-guru',A);mulaPagar()};
 $('#pkeluar').onclick=()=>{$('#pin2').value='';$('#perr').textContent='';$('#dp').showModal()};$('#pb').onclick=()=>$('#dp').close();
