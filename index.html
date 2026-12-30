@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Unit Disiplin</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1747a6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self' https://script.google.com https://*.googleusercontent.com;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self' https://www.e-solat.gov.my https://api.waktusolat.app https://script.google.com https://*.googleusercontent.com;base-uri 'none';form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Unit Disiplin"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
@@ -40,7 +40,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2
 .amb{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 #toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;background:var(--ink);color:#fff;padding:13px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}#toast.on{opacity:1}
 /* tablet pagar */
-#pagar{position:fixed;inset:0;background:var(--b);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2vmin;padding:2.4vmin 3vmin;user-select:none;-webkit-user-select:none}
+#pagar{position:fixed;inset:0;background:var(--b);color:#fff;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:2vmin;padding:2.4vmin 3vmin;user-select:none;-webkit-user-select:none}
 #pagar .a{display:flex;align-items:center;gap:2vmin}#pagar .lg{width:11vmin;height:11vmin}#pagar h1{font-size:3.4vmin;flex:1}#jam{font-size:7vmin;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 #pagar .t{display:grid;place-items:center;align-content:center;gap:2vmin;min-height:0}#pagar .kam{width:min(66vmin,60vh);max-width:none;border:.8vmin solid var(--y)}#pagar .ar{font-size:4.4vmin;font-weight:800;text-align:center;line-height:1.2}
 #pagar .f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2vmin;font-size:max(2.2vmin,14px)}#pagar .f button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:10px;min-height:44px;padding:0 16px}#bil{font-weight:800;font-size:max(3vmin,16px)}
@@ -54,8 +54,11 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::ba
 .hits [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}#nmB h3{font-size:16px;margin:16px 0 0}#borang .mr:last-child{border:0}
 #bantu{position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--ink);overflow-y:auto;padding:0 20px 110px}.bh{position:sticky;top:0;background:var(--bg);display:flex;gap:10px;align-items:center;padding:16px 0 12px}.bh h2{flex:1;margin:0;font-size:24px}
 #bantu .kls{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}#bantu .kls button{min-height:92px;font-size:19px}#bantu .hits{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}#bantu .hits button{min-height:66px;font-size:17px}#bantu .hits .sd::after{content:attr(data-s)}#pagar #tk{background:var(--y);color:#1b1918;border-color:var(--y);font-weight:700}
-#hadis{display:grid;align-content:center;justify-items:center;gap:2.4vmin;text-align:center;min-height:0}#hadis .ha{font:400 7.6vmin/1.75 Amiri,serif;max-width:88vw;text-wrap:balance}#hadis .ht{font-size:max(3.5vmin,17px);font-weight:600;line-height:1.35;max-width:min(80vw,1000px);text-wrap:balance}#hadis .hs{font-size:max(2.2vmin,14px);opacity:.85}
+#hadis{display:grid;align-content:center;justify-items:center;gap:1.8vmin;text-align:center;min-height:0}#hadis .ha{font:400 6.8vmin/1.6 Amiri,serif;max-width:88vw;text-wrap:balance}#hadis .ht{font-size:max(3.5vmin,17px);font-weight:600;line-height:1.35;max-width:min(80vw,1000px);text-wrap:balance}#hadis .hs{font-size:max(2.2vmin,14px);opacity:.85}
 #ci{margin-top:1.6vmin;border:0;border-radius:3vmin;background:var(--y);color:#1b1918;padding:2.4vmin 9vmin;font-size:max(5.4vmin,26px);font-weight:800;line-height:1.1;box-shadow:0 1vmin 0 #c99a1d}#ci:active{transform:translateY(.6vmin);box-shadow:0 .4vmin 0 #c99a1d}#ci small{display:block;font-size:max(2.2vmin,14px);font-weight:600;margin-top:.8vmin}
+#solat{display:grid;grid-template-columns:repeat(6,1fr);gap:1vmin;grid-row:2}#solat div{background:#ffffff1c;border-radius:1.6vmin;padding:1.1vmin .6vmin;text-align:center;font-size:max(2.2vmin,12px);line-height:1.2}#solat b{display:block;font-size:max(3.4vmin,16px);font-weight:800;font-variant-numeric:tabular-nums}#solat .nx{background:var(--y);color:#1b1918;font-weight:600}
+#hadis,#tI{grid-row:3}#pagar .f{grid-row:4}
+#azan{position:fixed;inset:0;z-index:2;background:#0f5132;color:#fff;display:grid;place-content:center;text-align:center;gap:2vmin;padding:4vmin}.az1{font-size:5vmin;font-weight:600}.az2{font-size:17vmin;font-weight:800;line-height:1.05;color:var(--y)}.az3{font-size:9vmin;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}.az4{font-size:max(2.6vmin,14px);opacity:.9}
 </style></head><body>
 
 <div id="masuk" hidden><form id="fm" autocomplete="off">
@@ -102,13 +105,15 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::ba
   <button role="tab" data-v="s" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Rekod saya</button></div></nav></div>
 
 <div id="pagar" hidden><div class="a"><span class="lg"></span><h1 id="psek"></h1><div id="jam"></div></div>
+ <div id="solat" hidden></div>
  <div id="hadis"><div class="ha" id="hA" lang="ar" dir="rtl"></div><div class="ht" id="hT"></div><div class="hs" id="hR2"></div><button id="ci">Check In<small>Tekan, kemudian tunjukkan kad anda</small></button></div>
  <div class="t" id="tI" hidden><div id="kP"></div><div class="ar" id="arah">Tunjukkan kod QR pada kad kepada kamera</div></div>
  <div class="f"><span id="bil"></span><span data-gar></span><span style="display:flex;gap:8px"><button id="tk">Tiada kad</button><button id="tukar">Tukar kamera</button><button id="pkeluar">Keluar</button></span></div>
  <div id="kep" hidden aria-live="assertive"></div></div>
 
 <dialog id="dp"><form method="dialog" id="fp"><h2 id="dpT">Keluar dari mod tablet</h2><label for="pin2" class="m">PIN guru</label><input id="pin2" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><p class="err" id="perr" role="alert"></p><div class="d"><button class="btn pri" value="ok" id="dpO">Keluar</button><button class="btn" type="button" id="pb">Batal</button></div></form></dialog>
-<div id="bantu" hidden><div class="bh"><h2 id="bT">Bantu kehadiran pelajar</h2><button class="btn" id="bK" hidden>Semua kelas</button><button class="btn" id="bU">Uji suara</button><button class="btn pri" id="bS">Selesai</button></div><div id="bL"></div></div>
+<div id="azan" hidden role="alert"><div class="az1">Telah masuk waktu solat</div><div class="az2" id="azN"></div><div class="az3" id="azM"></div><div class="az4">bagi Ipoh dan kawasan yang sewaktu dengannya</div></div>
+<div id="bantu" hidden><div class="bh"><h2 id="bT">Bantu kehadiran pelajar</h2><button class="btn" id="bK" hidden>Semua kelas</button><button class="btn" id="bU">Uji suara Arab</button><button class="btn" id="bW">Uji waktu solat</button><button class="btn pri" id="bS">Selesai</button></div><div id="bL"></div></div>
 <div id="undo" hidden><span id="undoT" role="status"></span><button id="undoB">Batal rekod</button></div>
 <div id="toast" role="status"></div>
 <script src="jsQR.js"></script><script src="tetapan.js"></script>
@@ -148,7 +153,7 @@ async function login(mod){if(bz)return;const nama=$('#nama').value.trim(),pin=$(
  try{const d=await srv('masuk',pin,mod);A.nama=nama||A.nama||'';A.mod=mod;er.textContent='';$('#pin').value='';terima(d);if(mod==='pagar')try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}papar();if(!Object.keys(M).length)toast('Senarai pelajar masih kosong. Admin perlu tekan Refresh.');kirim()}
  catch(e){er.textContent=PESAN[kod(e)]||'Tidak dapat menyambung. Semak internet.'}bz=false}
 $('#fm').onsubmit=e=>{e.preventDefault();login('guru')};$('#bp').onclick=()=>login('pagar');
-function logKeluar(){kamTutup();clearTimeout(imJ);clearInterval(hdJ);try{kunciP&&kunciP.release()}catch(e){}kunciP=null;bantuTutup();S=[];tulis('mtbz-saya',S);murid=[];tutupB();tab('h');$('#undo').hidden=true;A={nama:A.nama};tulis('mtbz-guru',A);papar()}
+function logKeluar(){kamTutup();clearTimeout(imJ);clearInterval(hdJ);azanTutup();try{kunciP&&kunciP.release()}catch(e){}kunciP=null;bantuTutup();S=[];tulis('mtbz-saya',S);murid=[];tutupB();tab('h');$('#undo').hidden=true;A={nama:A.nama};tulis('mtbz-guru',A);papar()}
 let kl=0;$('#keluar').onclick=()=>{if(Q.length&&Date.now()-kl>4000){kl=Date.now();return toast(Q.length+' rekod belum dihantar. Tekan sekali lagi untuk keluar; rekod kekal dalam peranti ini.')}logKeluar()};
 
 /* ---- hantar: simpan dalam peranti dahulu ---- */
@@ -276,11 +281,29 @@ function hadisLukis(){const h=HADIS[hdI=(hdI+1)%HADIS.length];$('#hA').textConte
 async function skrinHadis(){clearTimeout(imJ);clearInterval(hdJ);kamTutup();$('#tI').hidden=$('#tukar').hidden=true;$('#hadis').hidden=false;hadisLukis();hdJ=setInterval(hadisLukis,25000);try{if(!kunciP||kunciP.released)kunciP=await navigator.wakeLock.request('screen')}catch(e){}}
 /* selepas Check In kamera kekal terbuka untuk barisan, dan kembali ke hadis jika 15 saat tiada imbasan */
 const imbasJam=()=>{clearTimeout(imJ);imJ=setTimeout(()=>{if(A.mod==='pagar')skrinHadis()},15000)};
-function checkIn(){clearInterval(hdJ);$('#hadis').hidden=true;$('#tI').hidden=$('#tukar').hidden=false;imbasJam();mulaPagar()}
+function checkIn(){azanTutup();clearInterval(hdJ);$('#hadis').hidden=true;$('#tI').hidden=$('#tukar').hidden=false;imbasJam();mulaPagar()}
 $('#ci').onclick=()=>{try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}checkIn()};
 async function mulaPagar(){$('#arah').textContent='Tunjukkan kod QR pada kad kepada kamera';if(!await kamBuka('#kP',A.arah||'user',pT,false)){$('#kP').innerHTML='<button class="besar" id="pm" style="padding:0 30px;color:#1b1918">Buka kamera</button>';$('#pm').onclick=mulaPagar;$('#arah').textContent='Kamera belum dibuka'}}
 const kepP=(s,h,ms)=>{bip(s);senyap();const k=$('#kep');k.className=s;k.innerHTML=h;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,ms)};
-function pT(c){if(!$('#tI').hidden)imbasJam();const g=cariG(c);if(g===undefined)return pG(cari(c));if(!g)return pG(null);const x=hadirG(g);kepP(x.s,`<div class="st">${x.t==='Masuk'?'Selamat datang':x.t==='Balik'?'Selamat jalan':esc(x.t)}</div><div class="nm">${esc(g.nama)}</div><div class="kl">Guru · ${x.s==='S'?'':esc(x.t)+' · '}${esc(x.m)}</div>`,2400)}
+/* waktu solat zon PRK02 (Ipoh). Sumber: e-Solat JAKIM, setahun penuh disimpan dalam tablet; sandaran: waktusolat.app */
+const WS=['Subuh','Syuruk','Zohor','Asar','Maghrib','Isyak'],WK=['fajr','syuruk','dhuhr','asr','maghrib','isha'];
+let sol=baca('mtbz-solat',null),solB=false,solC=0,azS={};
+const sahS=w=>Array.isArray(w)&&w.length>=365&&w.every(x=>x.length===6&&x.every((t,i)=>/^\d\d:\d\d$/.test(t)&&(!i||t>x[i-1])));
+async function solatAmbil(){const y=tkh().slice(0,4);if(solB||Date.now()<solC||sol&&sol.y===y&&Date.now()-sol.a<6048e5)return;solB=true;solC=Date.now()+6e5;let w=null;
+ try{const p=(await (await fetch('https://www.e-solat.gov.my/index.php?r=esolatApi/takwimsolat&period=year&zone=PRK02')).json()).prayerTime;if(p[0].date.slice(-4)===y)w=p.map(d=>WK.map(k=>d[k].slice(0,5)))}catch(e){}
+ if(!sahS(w)&&!(sol&&sol.y===y))try{w=[];for(let m=1;m<=12;m++)(await (await fetch('https://api.waktusolat.app/v2/solat/PRK02?year='+y+'&month='+m)).json()).prayers.forEach(d=>w.push(WK.map(k=>new Date((d[k]+28800)*1e3).toISOString().slice(11,16))))}catch(e){w=null}
+ if(sahS(w)){sol={y,a:Date.now(),w};tulis('mtbz-solat',sol)}solB=false;solatLukis()}
+/* jika jadual tahun baru belum sampai, guna hari yang sama tahun lepas (beza paling banyak seminit) */
+const solatHari=()=>{if(!sol)return null;const t=tkh(),n=Math.round((Date.parse(t)-Date.parse(t.slice(0,4)+'-01-01'))/864e5);return sol.w[Math.min(n,sol.w.length-1)]};
+const j12=t=>(+t.slice(0,2)%12||12)+'.'+t.slice(3);
+function solatLukis(){const w=solatHari();$('#solat').hidden=!w;if(!w)return;const m=msa(),n=w.findIndex((t,i)=>i!==1&&t>m),h=w.map((t,i)=>`<div${i===n?' class="nx"':''}>${WS[i]}<b>${j12(t)}</b></div>`).join('');if(h!==solatLukis.h)$('#solat').innerHTML=solatLukis.h=h}
+function loceng(){if(!ac)return;[[660,0],[880,.5],[1320,1]].forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.3,a);g.gain.exponentialRampToValueAtTime(.001,a+1.1);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+1.15)})}
+let azJ=0;const azanTutup=()=>{clearTimeout(azJ);$('#azan').hidden=true};
+function azan(i,t){$('#azN').textContent=WS[i];$('#azM').textContent=j12(t);$('#azan').hidden=false;azH=0;senyap();azH=Date.now()+12000;loceng();const x='Telah masuk waktu solat '+WS[i]+'.',v=suaraMelayu();if(v)[2000,6500].forEach(d=>setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(x);u.voice=v;u.lang=v.lang;u.rate=.9;speechSynthesis.speak(u);cakap.u=u}catch(e){}},d));
+ clearTimeout(azJ);azJ=setTimeout(azanTutup,$('#hadis').hidden?10000:60000);return !!v}
+$('#azan').onclick=azanTutup;
+function solatSemak(){solatAmbil();solatLukis();const w=solatHari();if(!w)return;const m=mnt(msa());w.forEach((t,i)=>{const k=tkh()+i,b=m-mnt(t);if(i!==1&&b>=0&&b<2&&!azS[k]){azS[k]=1;azan(i,t)}})}
+function pT(c){azanTutup();if(!$('#tI').hidden)imbasJam();const g=cariG(c);if(g===undefined)return pG(cari(c));if(!g)return pG(null);const x=hadirG(g);kepP(x.s,`<div class="st">${x.t==='Masuk'?'Selamat datang':x.t==='Balik'?'Selamat jalan':esc(x.t)}</div><div class="nm">${esc(g.nama)}</div><div class="kl">Guru · ${x.s==='S'?'':esc(x.t)+' · '}${esc(x.m)}</div>`,2400)}
 /* sebelum AWAL = awal; dari AWAL hingga sebelum masa lewat (Tetapan) = hadir; selebihnya lewat */
 const AWAL='08:00',ucap=r=>r.s==='L'?'Anda terlambat hari ini. Esok perbaiki dan hadir awal, ya?':r.s!=='H'?'':r.m<AWAL?'Tahniah, anda hadir awal ke sekolah hari ini!':'Tahniah kerana hadir ke sekolah hari ini!';
 /* suara Arab untuk pelajar yang awal: satu ungkapan seminggu, bertukar setiap Isnin. [Arab, maksud] */
@@ -289,8 +312,9 @@ const minggu=()=>Math.floor((Date.parse(tkh())-Date.parse('2027-01-04'))/6048e5)
 /* suara Arab pada peranti; jika tiada, bip sahaja */
 const pilihSuara=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^ar\b|^ar[-_]/i.test(x.lang));return v.find(x=>/SA/i.test(x.lang))||v[0]||null}catch(e){return null}};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-function cakap(t){const v=pilihSuara();if(!v)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;u.volume=1;setTimeout(()=>speechSynthesis.speak(u),260);cakap.u=u;return true}catch(e){return false}}
-const senyap=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const suaraMelayu=()=>{try{const v=speechSynthesis.getVoices(),c=k=>v.find(x=>new RegExp('^'+k+'([-_]|$)','i').test(x.lang));return c('ms')||c('id')||c('in')||null}catch(e){return null}};
+function cakap(t,v=pilihSuara()){if(!v)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;u.volume=1;setTimeout(()=>speechSynthesis.speak(u),260);cakap.u=u;return true}catch(e){return false}}
+let azH=0;const senyap=()=>{if(Date.now()<azH)return;try{speechSynthesis.cancel()}catch(e){}};
 function pG(p){const r=p?hadir(p):{s:'X',t:'Kad tidak dikenali',m:''};bip(r.s);r.s==='H'&&r.m<AWAL?cakap(ayat(minggu())[0]):senyap();const k=$('#kep');k.className=r.s;k.innerHTML=p?`<div class="st">${esc(r.t)}</div><div class="nm">${esc(p.nama)}</div><div class="kl">${esc(p.kelas)} · ${esc(r.m)}</div>${ucap(r)?`<div class="uc">${ucap(r)}</div>`:''}${r.s==='H'&&r.m<AWAL?`<div class="ar2" lang="ar" dir="rtl">${ayat(minggu())[0]}</div><div class="ms">${esc(ayat(minggu())[1])}</div>`:''}`:`<div class="st">${esc(r.t)}</div><div class="kl">Cuba sekali lagi atau jumpa guru bertugas.</div>`;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,p&&ucap(r)?r.m<AWAL?4500:3500:2600)}
 $('#tukar').onclick=()=>{A.arah=(A.arah||'user')==='user'?'environment':'user';tulis('mtbz-guru',A);imbasJam();mulaPagar()};
 let dpM='';const mintaPin=m=>{dpM=m;$('#dpT').textContent=m==='bantu'?'Bantu kehadiran pelajar':'Keluar dari mod tablet';$('#dpO').textContent=m==='bantu'?'Buka':'Keluar';$('#pin2').value='';$('#perr').textContent='';$('#dp').showModal()};
@@ -300,12 +324,12 @@ let bK='',bJ=0;const bantuTutup=()=>{clearTimeout(bJ);$('#bantu').hidden=true;bK
 function lukisB(){if($('#bantu').hidden)return;const a=Object.values(M);if(!a.some(p=>p.kelas===bK))bK='';$('#bT').textContent=bK||'Bantu kehadiran pelajar';$('#bK').hidden=!bK;
  $('#bL').innerHTML=bK?`<div class="hits">${a.filter(p=>p.kelas===bK).map(p=>{const h=T[p.id];return `<button data-i="${esc(p.id)}"${h?` class="sd" data-s="${h[0]==='L'?'Lewat':'Hadir'} ${esc(h[1])}"`:''}><b>${esc(p.nama)}</b></button>`}).join('')}</div>`
   :`<div class="kls">${susun().map(([x,n])=>`<button data-k="${esc(x)}">${esc(x)}<span class="m">${a.filter(p=>p.kelas===x&&T[p.id]).length} daripada ${n} sudah sampai</span></button>`).join('')}</div>`}
-$('#bS').onclick=bantuTutup;$('#bU').onclick=()=>{bantuJam();toast(cakap(ayat(minggu())[0])?'Minggu ini: '+ayat(minggu())[1]:'Suara Bahasa Arab belum dipasang pada tablet ini.')};$('#bK').onclick=()=>{bK='';bantuJam();lukisB()};
+$('#bS').onclick=bantuTutup;$('#bW').onclick=()=>{const w=solatHari()||['','','13:00'];bantuTutup();if(!azan(2,w[2]))toast('Suara Bahasa Melayu belum dipasang pada tablet ini. Hanya loceng berbunyi.')};$('#bU').onclick=()=>{bantuJam();toast(cakap(ayat(minggu())[0])?'Minggu ini: '+ayat(minggu())[1]:'Suara Bahasa Arab belum dipasang pada tablet ini.')};$('#bK').onclick=()=>{bK='';bantuJam();lukisB()};
 $('#bL').onclick=e=>{const b=e.target.closest('button');if(!b)return;bantuJam();if(b.dataset.k!=null){bK=b.dataset.k;$('#bantu').scrollTop=0;return lukisB()}const p=M[b.dataset.i];if(!p)return;const x=hadir(p,true);bip(x.s);if(x.s==='S')toast(p.nama+': sudah direkod pada '+x.m);else tawar(p.nama+' · '+x.t+' · '+x.m,[x.id]);lukisB()};
 $('#pb').onclick=()=>$('#dp').close();
 $('#fp').onsubmit=async e=>{e.preventDefault();$('#perr').textContent='Menyemak…';try{await srv('masuk',$('#pin2').value.trim(),'pagar');$('#dp').close();if(dpM==='bantu'){$('#bantu').hidden=false;bantuJam();return lukisB()}try{document.exitFullscreen().catch(()=>{})}catch(x){}logKeluar()}catch(x){$('#perr').textContent=PESAN[kod(x)]||'Tidak dapat menyambung. Semak internet.'}};
 addEventListener('contextmenu',e=>{if(A.mod==='pagar')e.preventDefault()});
-setInterval(()=>{if(A.mod==='pagar'){$('#jam').textContent=kini().slice(11,16);if(hari!==tkh())bilang()}},1000);
+setInterval(()=>{if(A.mod==='pagar'){$('#jam').textContent=kini().slice(11,16);solatSemak();if(hari!==tkh())bilang()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(A.mod!=='pagar')kamTutup()}else{kirim();if(A.token&&A.mod==='pagar')skrinHadis()}});
 papar();segarkan();kirim();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
