@@ -1,5 +1,5 @@
 /* Simpan paparan aplikasi supaya boleh dibuka tanpa internet. Naikkan VERSI setiap kali fail berubah. */
-const VERSI = 'v6';
+const VERSI = 'v7';
 const FAIL = ['./', 'index.html', 'tetapan.js', 'jsQR.js', 'fon.woff2', 'arab.woff2', 'logo.webp', 'manifest.webmanifest', 'ikon-180.png', 'ikon-192.png', 'ikon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(FAIL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
