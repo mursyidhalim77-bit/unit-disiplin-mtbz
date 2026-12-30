@@ -6,6 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Unit Disiplin"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 @font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(fon.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(arab.woff2) format("woff2")}
 :root{--b:#1747a6;--bd:#0b2a5b;--y:#ffc93c;--bg:#f3f6fb;--ink:#0b1a38;--mute:#566380;--line:#d3dced;--red:#9e2a2b;--ok:#1d6b3a;--logo:url(logo.webp)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -42,29 +43,33 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2
 #pagar{position:fixed;inset:0;background:var(--b);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2vmin;padding:2.4vmin 3vmin;user-select:none;-webkit-user-select:none}
 #pagar .a{display:flex;align-items:center;gap:2vmin}#pagar .lg{width:11vmin;height:11vmin}#pagar h1{font-size:3.4vmin;flex:1}#jam{font-size:7vmin;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 #pagar .t{display:grid;place-items:center;align-content:center;gap:2vmin;min-height:0}#pagar .kam{width:min(66vmin,60vh);max-width:none;border:.8vmin solid var(--y)}#pagar .ar{font-size:4.4vmin;font-weight:800;text-align:center;line-height:1.2}
-#pagar .f{display:flex;align-items:center;justify-content:space-between;gap:2vmin;font-size:max(2.2vmin,14px)}#pagar .f button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:10px;min-height:44px;padding:0 16px}#bil{font-weight:800;font-size:max(3vmin,16px)}
+#pagar .f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2vmin;font-size:max(2.2vmin,14px)}#pagar .f button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:10px;min-height:44px;padding:0 16px}#bil{font-weight:800;font-size:max(3vmin,16px)}
 #kep{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:2vmin;padding:4vmin;background:var(--ok);color:#fff;z-index:3}#kep.L{background:var(--y);color:#1b1918}#kep.X{background:var(--red)}#kep.S{background:var(--bd)}
-#kep .st{font-size:7vmin;font-weight:800}#kep .nm{font-size:9vmin;font-weight:800;line-height:1.1;text-wrap:balance}#kep .kl{font-size:4.6vmin}#kep .ms{font-size:max(2.4vmin,14px)}
+#kep .st{font-size:7vmin;font-weight:800}#kep .nm{font-size:9vmin;font-weight:800;line-height:1.1;text-wrap:balance}#kep .kl{font-size:4.6vmin}#kep .uc{font-size:5vmin;font-weight:700;line-height:1.25;max-width:86vw;margin:2vmin auto 0;padding-top:3vmin;border-top:.4vmin solid currentColor;text-wrap:balance}#kep .ms{font-size:max(2.4vmin,14px)}
 @media (orientation:landscape){#pagar .t{grid-template-columns:auto auto;gap:6vmin;justify-content:center}#pagar .ar{max-width:52vmin;text-align:start;font-size:6vmin}}
 dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::backdrop{background:rgb(5 12 30/.7)}dialog .d{display:flex;gap:8px;margin-top:14px}dialog .d .btn{flex:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .kd label.f{display:block;font-weight:600;margin:14px 0 6px}.kd select{width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:inherit}.trk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trk input{padding:10px;-webkit-appearance:none;appearance:none}
 #hasR:empty{margin:0!important}#undoB{white-space:nowrap}.nota{margin:0 0 16px}.dp2{display:grid;gap:12px}.dp2 button{min-height:84px;border:0;border-radius:18px;color:#fff;font-size:20px;font-weight:800;background:var(--red)}.dp2 button:last-child{background:var(--ok)}#mur+.dp2{margin-top:16px}
 .hits [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}#nmB h3{font-size:16px;margin:16px 0 0}#borang .mr:last-child{border:0}
+#bantu{position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--ink);overflow-y:auto;padding:0 20px 110px}.bh{position:sticky;top:0;background:var(--bg);display:flex;gap:10px;align-items:center;padding:16px 0 12px}.bh h2{flex:1;margin:0;font-size:24px}
+#bantu .kls{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}#bantu .kls button{min-height:92px;font-size:19px}#bantu .hits{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}#bantu .hits button{min-height:66px;font-size:17px}#bantu .hits .sd::after{content:attr(data-s)}#pagar #tk{background:var(--y);color:#1b1918;border-color:var(--y);font-weight:700}
+#hadis{display:grid;align-content:center;justify-items:center;gap:2.4vmin;text-align:center;min-height:0}#hadis .ha{font:400 7.6vmin/1.75 Amiri,serif;max-width:88vw;text-wrap:balance}#hadis .ht{font-size:max(3.5vmin,17px);font-weight:600;line-height:1.35;max-width:min(80vw,1000px);text-wrap:balance}#hadis .hs{font-size:max(2.2vmin,14px);opacity:.85}
+#ci{margin-top:1.6vmin;border:0;border-radius:3vmin;background:var(--y);color:#1b1918;padding:2.4vmin 9vmin;font-size:max(5.4vmin,26px);font-weight:800;line-height:1.1;box-shadow:0 1vmin 0 #c99a1d}#ci:active{transform:translateY(.6vmin);box-shadow:0 .4vmin 0 #c99a1d}#ci small{display:block;font-size:max(2.2vmin,14px);font-weight:600;margin-top:.8vmin}
 </style></head><body>
 
 <div id="masuk" hidden><form id="fm" autocomplete="off">
- <span class="lg" role="img" aria-label="Logo maahad"></span><h1>Unit disiplin, akhlaq dan adab</h1>
- <label for="nama">Nama guru</label><input id="nama" placeholder="cth. Ustaz Ahmad" maxlength="60">
- <label for="pin">PIN guru</label><input id="pin" type="password" inputmode="numeric" maxlength="12">
+ <span class="lg" role="img" aria-label="Logo maahad"></span><h1>UNIT DISIPLIN,<br>AKHLAK &amp; ADAB</h1>
+ <label for="nama">Nama Guru</label><input id="nama" placeholder="cth. Ustaz Ahmad" maxlength="60">
+ <label for="pin">PIN Guru</label><input id="pin" type="password" inputmode="numeric" maxlength="12">
  <p class="err" id="ferr" role="alert"></p>
- <button class="btn pri" id="bg">Masuk sebagai guru</button><button class="btn" type="button" id="bp">Jadikan tablet pagar</button>
+ <button class="btn pri" id="bg">Masuk sebagai guru</button><button class="btn" type="button" id="bp">Jadikan tablet sekolah</button>
 </form></div>
 
 <div id="guru" hidden>
  <header class="top"><div class="r"><span class="lg" role="img" aria-label="Logo maahad"></span><div><h1>Unit Disiplin</h1><span id="siapa"></span></div><span id="st" role="status"></span></div></header>
  <main class="isi">
-  <section id="v-h"><button class="besar" id="imbasH">Imbas kehadiran</button><div id="kH"></div><div id="hasH" aria-live="polite"></div>
+  <section id="v-h"><button class="besar" id="imbasH">Imbas kad pelajar</button><div id="kH"></div><div id="hasH" aria-live="polite"></div>
    <div class="m atau">Tiada kad? Cari nama atau pilih kelas</div><input class="cari" id="cH" placeholder="Cari nama pelajar…" aria-label="Cari nama pelajar"><div id="hH"></div></section>
   <section id="v-r" hidden>
    <div id="pilih"><div id="hasR" aria-live="polite" style="margin-bottom:16px"></div>
@@ -89,7 +94,6 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::ba
    <button class="btn" id="keluar">Log keluar</button></section>
   <div id="gam" hidden style="margin-top:18px"><label class="btn" for="gmb" style="display:inline-flex;align-items:center">Ambil gambar kad</label><input class="amb" id="gmb" type="file" accept="image/*" capture="environment"> <span class="m">Jika kamera tidak dapat membaca kad.</span></div>
  </main>
- <div id="undo" hidden><span id="undoT" role="status"></span><button id="undoB">Batal rekod</button></div>
  <div class="hb" id="hb" hidden><div><button class="btn pri" id="hantarB">Hantar</button><button class="btn" id="batalB">Batal</button></div></div>
  <nav class="nav tabs" id="nav"><div role="tablist">
   <button role="tab" data-v="h" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12l3 3 5-6"/></svg>Kehadiran</button>
@@ -98,17 +102,22 @@ dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::ba
   <button role="tab" data-v="s" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Rekod saya</button></div></nav></div>
 
 <div id="pagar" hidden><div class="a"><span class="lg"></span><h1 id="psek"></h1><div id="jam"></div></div>
- <div class="t"><div id="kP"></div><div class="ar" id="arah">Tunjukkan kod QR pada kad kepada kamera</div></div>
- <div class="f"><span id="bil"></span><span data-gar></span><span style="display:flex;gap:8px"><button id="tukar">Tukar kamera</button><button id="pkeluar">Keluar</button></span></div>
+ <div id="hadis"><div class="ha" id="hA" lang="ar" dir="rtl"></div><div class="ht" id="hT"></div><div class="hs" id="hR2"></div><button id="ci">Check In<small>Tekan, kemudian tunjukkan kad anda</small></button></div>
+ <div class="t" id="tI" hidden><div id="kP"></div><div class="ar" id="arah">Tunjukkan kod QR pada kad kepada kamera</div></div>
+ <div class="f"><span id="bil"></span><span data-gar></span><span style="display:flex;gap:8px"><button id="tk">Tiada kad</button><button id="tukar">Tukar kamera</button><button id="pkeluar">Keluar</button></span></div>
  <div id="kep" hidden aria-live="assertive"></div></div>
 
-<dialog id="dp"><form method="dialog" id="fp"><h2>Keluar dari mod tablet</h2><label for="pin2" class="m">PIN guru</label><input id="pin2" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><p class="err" id="perr" role="alert"></p><div class="d"><button class="btn pri" value="ok">Keluar</button><button class="btn" type="button" id="pb">Batal</button></div></form></dialog>
+<dialog id="dp"><form method="dialog" id="fp"><h2 id="dpT">Keluar dari mod tablet</h2><label for="pin2" class="m">PIN guru</label><input id="pin2" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><p class="err" id="perr" role="alert"></p><div class="d"><button class="btn pri" value="ok" id="dpO">Keluar</button><button class="btn" type="button" id="pb">Batal</button></div></form></dialog>
+<div id="bantu" hidden><div class="bh"><h2 id="bT">Bantu kehadiran pelajar</h2><button class="btn" id="bK" hidden>Semua kelas</button><button class="btn pri" id="bS">Selesai</button></div><div id="bL"></div></div>
+<div id="undo" hidden><span id="undoT" role="status"></span><button id="undoB">Batal rekod</button></div>
 <div id="toast" role="status"></div>
 <script src="jsQR.js"></script><script src="tetapan.js"></script>
 <script>
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SERIUS=['Bergaduh','Merokok','Berkata kesat','Berakhlak buruk'],RINGAN=['Ponteng','Tidur dalam kelas','Tidak siap kerja rumah','Pakaian tidak kemas','Rambut tidak kemas','Lain-lain'];
 const BAIK=['Membantu guru','Membantu rakan','Awal solat berjemaah','Menjadi imam atau bilal','Membaca al-Quran masa lapang','Menyemak hafazan rakan','Menjaga kebersihan','Mengemas kelas atau surau','Menyusun kasut atau selipar','Memberi salam dan hormat tetamu','Menegur rakan dengan baik','Memulangkan barang dijumpai','Menderma atau berkongsi','Lain-lain'];
+/* nama penuh kelas untuk paparan; data dalam sheet kekal nama pendek */
+const KLS={'1 Abu Bakar':'1 Abu Bakar As-Siddiq','2 Umar Al Khattab':'2 Umar Al-Khattab','3 Ali':'3 Ali bin Abi Talib','4 Uthman':'4 Uthman bin Affan','5 Zubair':'5 Zubair bin Awwam'};
 const SIKAP=['Jujur','Amanah','Bersopan santun','Hormat guru','Rajin berusaha','Berdisiplin'];
 const baca=(k,z)=>{try{return JSON.parse(localStorage.getItem(k))??z}catch(e){return z}},tulis=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 /* A: sesi peranti, Q: rekod yang belum sampai ke pelayan, M: pelajar mengikut ID, T: kehadiran hari ini */
@@ -123,12 +132,12 @@ const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');clearT
 const idBaru=()=>Date.now().toString(36)+[...crypto.getRandomValues(new Uint8Array(6))].map(n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
 
 function terima(d,t){A.beza=d.kini-Date.now();A.pelajar=d.pelajar;A.guru=d.guru;A.lewat=d.lewat;A.sekolah=d.sekolah;if(d.token)A.token=d.token;
- hari=d.hari;T={...d.hadir};GT={...d.hadirGuru};Q.filter(o=>o.gid&&o.tarikh===hari).forEach(o=>{if(o.jenis==='Guru masuk'){if(!GT[o.gid])GT[o.gid]=[o.masa,'']}else if(o.jenis==='Guru balik')GT[o.gid]=[(GT[o.gid]||[o.masa])[0],o.masa]});Q.filter(o=>o.jenis==='Kehadiran'&&o.tarikh===hari).forEach(o=>{if(!T[o.sid])T[o.sid]=[o.masa>=A.lewat?'L':'H',o.masa]});tulis('mtbz-guru',A);sedia();senarai()}
-function sedia(){$('#tG').hidden=!A.guru;GM=Object.fromEntries((A.guru||[]).map(r=>[r[0],{id:r[0],nama:r[1]}]));senaraiG();M=Object.fromEntries((A.pelajar||[]).map(r=>[r[0],{id:r[0],nama:r[1],kelas:r[2]}]));$('#psek').textContent=A.sekolah||'';bilang()}
-function bilang(){if(hari!==tkh()){hari=tkh();T={};GT={}}const n=Object.keys(T).filter(i=>M[i]).length;$('#bil').textContent=n+' / '+Object.keys(M).length+' sudah sampai';
+ hari=d.hari;T={...d.hadir};GT={...d.hadirGuru};Q.filter(o=>o.gid&&o.tarikh===hari).forEach(o=>{if(o.jenis==='Guru masuk'){if(!GT[o.gid])GT[o.gid]=[o.masa,'']}else if(o.jenis==='Guru balik')GT[o.gid]=[(GT[o.gid]||[o.masa])[0],o.masa]});Q.filter(o=>o.jenis==='Kehadiran'&&o.tarikh===hari).forEach(o=>{if(!T[o.sid])T[o.sid]=[o.masa>=A.lewat?'L':'H',o.masa]});tulis('mtbz-guru',A);sedia();senarai();lukisB()}
+function sedia(){$('#tG').hidden=!A.guru;GM=Object.fromEntries((A.guru||[]).map(r=>[r[0],{id:r[0],nama:r[1]}]));senaraiG();M=Object.fromEntries((A.pelajar||[]).map(r=>[r[0],{id:r[0],nama:r[1],kelas:KLS[r[2]]||r[2]}]));$('#psek').textContent=A.sekolah||'';bilang()}
+function bilang(){if(hari!==tkh()){hari=tkh();T={};GT={}}const n=Object.keys(T).filter(i=>M[i]).length;const ng=Object.keys(GT).filter(i=>GM[i]).length,tg=Object.keys(GM).length;$('#bil').textContent='Sudah sampai: '+n+' / '+Object.keys(M).length+' pelajar'+(tg?', '+ng+' / '+tg+' guru':'');
  document.querySelectorAll('[data-gar]').forEach(x=>x.textContent=Q.length?Q.length+' rekod menunggu internet':'Semua rekod sudah dihantar');
  $('#st').hidden=!Q.length;$('#st').textContent=Q.length+' belum dihantar';$('#st').className='tg';if(!$('#v-s').hidden)lukisS()}
-function papar(){kosongC();$('#masuk').hidden=!!A.token;$('#guru').hidden=!(A.token&&A.mod!=='pagar');$('#pagar').hidden=!(A.token&&A.mod==='pagar');$('#siapa').textContent=A.nama||'';if(A.token){sedia();senarai();pasang();if(A.mod==='pagar')mulaPagar()}else{$('#nama').value=A.nama||''}}
+function papar(){kosongC();$('#masuk').hidden=!!A.token;$('#guru').hidden=!(A.token&&A.mod!=='pagar');$('#pagar').hidden=!(A.token&&A.mod==='pagar');$('#siapa').textContent=A.nama||'';if(A.token){sedia();senarai();pasang();if(A.mod==='pagar')skrinHadis()}else{$('#nama').value=A.nama||''}}
 
 /* ---- masuk ---- */
 const PESAN={BELUM:'Aplikasi belum disambungkan. Hubungi guru disiplin.',PIN_SALAH:'PIN salah. Cuba lagi.',TUNGGU:'Terlalu banyak cubaan. Tunggu 10 minit.',PIN_LALAI:'PIN asal belum ditukar. Tukar PIN guru dalam fail Rekod guru, tab Tetapan, sel B1 (sekurang-kurangnya 6 digit).'};
@@ -139,7 +148,7 @@ async function login(mod){if(bz)return;const nama=$('#nama').value.trim(),pin=$(
  try{const d=await srv('masuk',pin,mod);A.nama=nama||A.nama||'';A.mod=mod;er.textContent='';$('#pin').value='';terima(d);if(mod==='pagar')try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}papar();if(!Object.keys(M).length)toast('Senarai pelajar masih kosong. Admin perlu tekan Refresh.');kirim()}
  catch(e){er.textContent=PESAN[kod(e)]||'Tidak dapat menyambung. Semak internet.'}bz=false}
 $('#fm').onsubmit=e=>{e.preventDefault();login('guru')};$('#bp').onclick=()=>login('pagar');
-function logKeluar(){kamTutup();S=[];tulis('mtbz-saya',S);murid=[];tutupB();tab('h');$('#undo').hidden=true;A={nama:A.nama};tulis('mtbz-guru',A);papar()}
+function logKeluar(){kamTutup();clearTimeout(imJ);clearInterval(hdJ);try{kunciP&&kunciP.release()}catch(e){}kunciP=null;bantuTutup();S=[];tulis('mtbz-saya',S);murid=[];tutupB();tab('h');$('#undo').hidden=true;A={nama:A.nama};tulis('mtbz-guru',A);papar()}
 let kl=0;$('#keluar').onclick=()=>{if(Q.length&&Date.now()-kl>4000){kl=Date.now();return toast(Q.length+' rekod belum dihantar. Tekan sekali lagi untuk keluar; rekod kekal dalam peranti ini.')}logKeluar()};
 
 /* ---- hantar: simpan dalam peranti dahulu ---- */
@@ -156,7 +165,7 @@ function tambah(o,tahan){const b={id:idBaru(),tarikh:tkh(),masa:msa(),guru:A.nam
 let undoI=[],undoP=0;
 function tawar(t,ids){undoI=ids;$('#undoT').textContent=t;$('#undo').hidden=false;$('#toast').classList.remove('on');clearTimeout(undoP);undoP=setTimeout(()=>$('#undo').hidden=true,TAHAN-300)}
 $('#undoB').onclick=()=>{$('#undo').hidden=true;const b=Q.filter(o=>undoI.includes(o.id)&&!o.jln);if(!b.length)return toast('Rekod sudah dihantar. Hubungi guru disiplin untuk membetulkannya.');
- const x=new Set(b.map(o=>o.id));Q=Q.filter(o=>!x.has(o.id));S=S.filter(o=>!x.has(o.id));tulis('mtbz-baris',Q);tulis('mtbz-saya',S);b.forEach(o=>{if(o.jenis==='Kehadiran')delete T[o.sid]});$('#hasR').innerHTML='';bilang();senarai();toast('Rekod dibatalkan')};
+ const x=new Set(b.map(o=>o.id));Q=Q.filter(o=>!x.has(o.id));S=S.filter(o=>!x.has(o.id));tulis('mtbz-baris',Q);tulis('mtbz-saya',S);b.forEach(o=>{if(o.jenis==='Kehadiran')delete T[o.sid]});$('#hasR').innerHTML='';bilang();senarai();lukisB();toast('Rekod dibatalkan')};
 async function segarkan(){if(!A.token)return;try{terima(await srv('segar',A.token))}catch(e){if(kod(e)==='PIN_SEMULA'){logKeluar();$('#ferr').textContent='PIN telah ditukar. Masuk semula.'}}}
 setInterval(kirim,15000);setInterval(segarkan,300000);addEventListener('online',kirim);
 
@@ -254,16 +263,42 @@ $('#hantarB').onclick=()=>{const k=$('#kom').value.trim();if(!jenis)return;const
 
 /* ---- tablet pagar ---- */
 let kepT=0;
+/* skrin menunggu: hadis tentang ilmu. Teks Arab dan sumber disemak dengan sunnah.com */
+const HADIS=[
+['خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ','Sebaik-baik kamu ialah orang yang mempelajari al‑Quran dan mengajarkannya.','Riwayat al-Bukhari, no. 5027'],
+['وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ','Sesiapa yang menempuh suatu jalan untuk mencari ilmu, Allah memudahkan baginya jalan ke syurga.','Riwayat Muslim, no. 2699'],
+['مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ','Sesiapa yang Allah kehendaki kebaikan baginya, Allah memberinya kefahaman dalam agama.','Riwayat al-Bukhari, no. 71'],
+['مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا','Sesiapa yang membaca satu huruf daripada Kitab Allah, baginya satu kebaikan, dan satu kebaikan digandakan sepuluh.','Riwayat at-Tirmizi, no. 2910'],
+['اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لأَصْحَابِهِ','Bacalah al‑Quran, kerana pada hari kiamat ia datang memberi syafaat kepada para pembacanya.','Riwayat Muslim, no. 804'],
+['اللَّهُمَّ بَارِكْ لأُمَّتِي فِي بُكُورِهَا','Ya Allah, berkatilah umatku pada awal pagi mereka.','Riwayat Abu Dawud, no. 2606']];
+let hdI=Math.floor(Math.random()*HADIS.length),hdJ=0,imJ=0,kunciP=null;
+function hadisLukis(){const h=HADIS[hdI=(hdI+1)%HADIS.length];$('#hA').textContent=h[0];$('#hT').textContent=h[1];$('#hR2').textContent=h[2]}
+async function skrinHadis(){clearTimeout(imJ);clearInterval(hdJ);kamTutup();$('#tI').hidden=$('#tukar').hidden=true;$('#hadis').hidden=false;hadisLukis();hdJ=setInterval(hadisLukis,25000);try{if(!kunciP||kunciP.released)kunciP=await navigator.wakeLock.request('screen')}catch(e){}}
+/* selepas Check In kamera kekal terbuka untuk barisan, dan kembali ke hadis jika 15 saat tiada imbasan */
+const imbasJam=()=>{clearTimeout(imJ);imJ=setTimeout(()=>{if(A.mod==='pagar')skrinHadis()},15000)};
+function checkIn(){clearInterval(hdJ);$('#hadis').hidden=true;$('#tI').hidden=$('#tukar').hidden=false;imbasJam();mulaPagar()}
+$('#ci').onclick=checkIn;
 async function mulaPagar(){$('#arah').textContent='Tunjukkan kod QR pada kad kepada kamera';if(!await kamBuka('#kP',A.arah||'user',pT,false)){$('#kP').innerHTML='<button class="besar" id="pm" style="padding:0 30px;color:#1b1918">Buka kamera</button>';$('#pm').onclick=mulaPagar;$('#arah').textContent='Kamera belum dibuka'}}
 const kepP=(s,h,ms)=>{bip(s);const k=$('#kep');k.className=s;k.innerHTML=h;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,ms)};
-function pT(c){const g=cariG(c);if(g===undefined)return pG(cari(c));if(!g)return pG(null);const x=hadirG(g);kepP(x.s,`<div class="st">${x.t==='Masuk'?'Selamat datang':x.t==='Balik'?'Selamat jalan':esc(x.t)}</div><div class="nm">${esc(g.nama)}</div><div class="kl">Guru · ${x.s==='S'?'':esc(x.t)+' · '}${esc(x.m)}</div>`,2400)}
-function pG(p){const r=p?hadir(p):{s:'X',t:'Kad tidak dikenali',m:''};bip(r.s);const k=$('#kep');k.className=r.s;k.innerHTML=p?`<div class="st">${esc(r.t)}</div><div class="nm">${esc(p.nama)}</div><div class="kl">${esc(p.kelas)} · ${esc(r.m)}</div>`:`<div class="st">${esc(r.t)}</div><div class="kl">Cuba sekali lagi atau jumpa guru bertugas.</div>`;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,p?2200:2600)}
-$('#tukar').onclick=()=>{A.arah=(A.arah||'user')==='user'?'environment':'user';tulis('mtbz-guru',A);mulaPagar()};
-$('#pkeluar').onclick=()=>{$('#pin2').value='';$('#perr').textContent='';$('#dp').showModal()};$('#pb').onclick=()=>$('#dp').close();
-$('#fp').onsubmit=async e=>{e.preventDefault();$('#perr').textContent='Menyemak…';try{await srv('masuk',$('#pin2').value.trim(),'pagar');$('#dp').close();try{document.exitFullscreen().catch(()=>{})}catch(x){}logKeluar()}catch(x){$('#perr').textContent=PESAN[kod(x)]||'Tidak dapat menyambung. Semak internet.'}};
+function pT(c){if(!$('#tI').hidden)imbasJam();const g=cariG(c);if(g===undefined)return pG(cari(c));if(!g)return pG(null);const x=hadirG(g);kepP(x.s,`<div class="st">${x.t==='Masuk'?'Selamat datang':x.t==='Balik'?'Selamat jalan':esc(x.t)}</div><div class="nm">${esc(g.nama)}</div><div class="kl">Guru · ${x.s==='S'?'':esc(x.t)+' · '}${esc(x.m)}</div>`,2400)}
+/* sebelum AWAL = awal; dari AWAL hingga sebelum masa lewat (Tetapan) = hadir; selebihnya lewat */
+const AWAL='08:00',ucap=r=>r.s==='L'?'Anda terlambat hari ini. Esok perbaiki dan hadir awal, ya?':r.s!=='H'?'':r.m<AWAL?'Tahniah, anda hadir awal ke sekolah hari ini!':'Tahniah kerana hadir ke sekolah hari ini!';
+function pG(p){const r=p?hadir(p):{s:'X',t:'Kad tidak dikenali',m:''};bip(r.s);const k=$('#kep');k.className=r.s;k.innerHTML=p?`<div class="st">${esc(r.t)}</div><div class="nm">${esc(p.nama)}</div><div class="kl">${esc(p.kelas)} · ${esc(r.m)}</div>${ucap(r)?`<div class="uc">${ucap(r)}</div>`:''}`:`<div class="st">${esc(r.t)}</div><div class="kl">Cuba sekali lagi atau jumpa guru bertugas.</div>`;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,p&&ucap(r)?3500:2600)}
+$('#tukar').onclick=()=>{A.arah=(A.arah||'user')==='user'?'environment':'user';tulis('mtbz-guru',A);imbasJam();mulaPagar()};
+let dpM='';const mintaPin=m=>{dpM=m;$('#dpT').textContent=m==='bantu'?'Bantu kehadiran pelajar':'Keluar dari mod tablet';$('#dpO').textContent=m==='bantu'?'Buka':'Keluar';$('#pin2').value='';$('#perr').textContent='';$('#dp').showModal()};
+$('#pkeluar').onclick=()=>mintaPin('keluar');$('#tk').onclick=()=>mintaPin('bantu');
+/* guru menanda pelajar tanpa kad; panel tertutup sendiri selepas 60 saat tidak disentuh */
+let bK='',bJ=0;const bantuTutup=()=>{clearTimeout(bJ);$('#bantu').hidden=true;bK=''},bantuJam=()=>{clearTimeout(bJ);bJ=setTimeout(bantuTutup,60000)};
+function lukisB(){if($('#bantu').hidden)return;const a=Object.values(M);if(!a.some(p=>p.kelas===bK))bK='';$('#bT').textContent=bK||'Bantu kehadiran pelajar';$('#bK').hidden=!bK;
+ $('#bL').innerHTML=bK?`<div class="hits">${a.filter(p=>p.kelas===bK).map(p=>{const h=T[p.id];return `<button data-i="${esc(p.id)}"${h?` class="sd" data-s="${h[0]==='L'?'Lewat':'Hadir'} ${esc(h[1])}"`:''}><b>${esc(p.nama)}</b></button>`}).join('')}</div>`
+  :`<div class="kls">${susun().map(([x,n])=>`<button data-k="${esc(x)}">${esc(x)}<span class="m">${a.filter(p=>p.kelas===x&&T[p.id]).length} daripada ${n} sudah sampai</span></button>`).join('')}</div>`}
+$('#bS').onclick=bantuTutup;$('#bK').onclick=()=>{bK='';bantuJam();lukisB()};
+$('#bL').onclick=e=>{const b=e.target.closest('button');if(!b)return;bantuJam();if(b.dataset.k!=null){bK=b.dataset.k;$('#bantu').scrollTop=0;return lukisB()}const p=M[b.dataset.i];if(!p)return;const x=hadir(p,true);bip(x.s);if(x.s==='S')toast(p.nama+': sudah direkod pada '+x.m);else tawar(p.nama+' · '+x.t+' · '+x.m,[x.id]);lukisB()};
+$('#pb').onclick=()=>$('#dp').close();
+$('#fp').onsubmit=async e=>{e.preventDefault();$('#perr').textContent='Menyemak…';try{await srv('masuk',$('#pin2').value.trim(),'pagar');$('#dp').close();if(dpM==='bantu'){$('#bantu').hidden=false;bantuJam();return lukisB()}try{document.exitFullscreen().catch(()=>{})}catch(x){}logKeluar()}catch(x){$('#perr').textContent=PESAN[kod(x)]||'Tidak dapat menyambung. Semak internet.'}};
 addEventListener('contextmenu',e=>{if(A.mod==='pagar')e.preventDefault()});
 setInterval(()=>{if(A.mod==='pagar'){$('#jam').textContent=kini().slice(11,16);if(hari!==tkh())bilang()}},1000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(A.mod!=='pagar')kamTutup()}else{kirim();if(A.token&&A.mod==='pagar')mulaPagar()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(A.mod!=='pagar')kamTutup()}else{kirim();if(A.token&&A.mod==='pagar')skrinHadis()}});
 papar();segarkan();kirim();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
