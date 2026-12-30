@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit Disiplin</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1747a6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self' https://script.google.com https://*.googleusercontent.com;base-uri 'none';form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Unit Disiplin"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(fon.woff2) format("woff2")}
+:root{--b:#1747a6;--bd:#0b2a5b;--y:#ffc93c;--bg:#f3f6fb;--ink:#0b1a38;--mute:#566380;--line:#d3dced;--red:#9e2a2b;--ok:#1d6b3a;--logo:url(logo.webp)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2{margin:0;line-height:1.15;text-wrap:balance}h2{font-size:20px;margin:0 0 10px}
+button,input,textarea{font:inherit;color:inherit}input,textarea{width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{min-height:50px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}.btn.pri{background:var(--b);border-color:var(--b);color:#fff}
+.lg{display:block;flex:none;background:var(--logo) center/contain no-repeat;width:60px;height:60px}.m{color:var(--mute);font-size:14px}
+.err{color:var(--red);font-weight:600;min-height:24px;margin:10px 0 0}
+/* masuk */
+#masuk{min-height:100%;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 16px 24px;background:var(--b)}
+#masuk form{width:min(420px,100%);background:#fff;border-radius:20px;padding:26px 22px}#masuk .lg{width:104px;height:104px;margin:0 auto 12px}#masuk h1{font-size:24px;text-align:center;margin-bottom:18px}
+#masuk label{display:block;font-weight:600;font-size:14px;margin:12px 0 0}#masuk .btn{width:100%;margin-top:12px}#pin{letter-spacing:.3em;font-size:22px;text-align:center}
+/* guru */
+.top{background:var(--b);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 0}.top .r{display:flex;gap:12px;align-items:center;max-width:680px;margin:0 auto}.top h1{font-size:20px}.top .r>div{flex:1;font-size:14px}.top button.k{background:none;border:1px solid #ffffff80;color:#fff;border-radius:10px;min-height:44px;padding:0 14px}
+.tabs{display:flex;gap:4px;max-width:680px;margin:14px auto 0}.tabs button{flex:1;min-height:50px;border:0;border-radius:12px 12px 0 0;background:none;color:#fff;font-weight:600}.tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
+.isi{max-width:680px;margin:0 auto;padding:18px 16px 60px}.besar{width:100%;min-height:120px;border:0;border-radius:18px;background:var(--y);font-size:22px;font-weight:800;box-shadow:0 6px 0 #c99a1d}.besar:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a1d}
+.kam{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1;width:100%;max-width:460px;margin:0 auto}.kam video{width:100%;height:100%;object-fit:cover;display:block}.kam.cermin video{transform:scaleX(-1)}.kam i{position:absolute;inset:13%;border:4px solid var(--y);border-radius:22px;pointer-events:none}.kam .bt{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:8px}
+.has{margin-top:16px;border-radius:16px;padding:16px 18px;color:#fff;background:var(--ok)}.has b{display:block;font-size:24px;line-height:1.2}.has.L{background:var(--y);color:#1b1918}.has.X{background:var(--red)}.has.S{background:var(--bd)}
+.hits{display:grid;gap:6px;margin-top:8px}.hits button{text-align:start;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.atau{text-align:center;margin:16px 0 8px}.kd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:4px}.kd .nm{font-size:23px;font-weight:800;line-height:1.2}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.dua button{min-height:54px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800}.dua [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.ch button{min-height:46px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600}.ch [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.ch .s{border-color:var(--red)}.ch .s[aria-pressed=true]{background:var(--red);border-color:var(--red)}.ch .g[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.gar{font-size:14px;margin-top:18px}.amb{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}#toast.on{opacity:1}
+/* tablet pagar */
+#pagar{position:fixed;inset:0;background:var(--b);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2vmin;padding:2.4vmin 3vmin;user-select:none;-webkit-user-select:none}
+#pagar .a{display:flex;align-items:center;gap:2vmin}#pagar .lg{width:11vmin;height:11vmin}#pagar h1{font-size:3.4vmin;flex:1}#jam{font-size:7vmin;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#pagar .t{display:grid;place-items:center;align-content:center;gap:2vmin;min-height:0}#pagar .kam{width:min(66vmin,60vh);max-width:none;border:.8vmin solid var(--y)}#pagar .ar{font-size:4.4vmin;font-weight:800;text-align:center;line-height:1.2}
+#pagar .f{display:flex;align-items:center;justify-content:space-between;gap:2vmin;font-size:max(2.2vmin,14px)}#pagar .f button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:10px;min-height:44px;padding:0 16px}#bil{font-weight:800;font-size:max(3vmin,16px)}
+#kep{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:2vmin;padding:4vmin;background:var(--ok);color:#fff;z-index:3}#kep.L{background:var(--y);color:#1b1918}#kep.X{background:var(--red)}#kep.S{background:var(--bd)}
+#kep .st{font-size:7vmin;font-weight:800}#kep .nm{font-size:9vmin;font-weight:800;line-height:1.1;text-wrap:balance}#kep .kl{font-size:4.6vmin}#kep .ms{font-size:max(2.4vmin,14px)}
+@media (orientation:landscape){#pagar .t{grid-template-columns:auto auto;gap:6vmin;justify-content:center}#pagar .ar{max-width:52vmin;text-align:start;font-size:6vmin}}
+dialog{border:0;border-radius:18px;padding:22px;width:min(380px,92vw)}dialog::backdrop{background:rgb(5 12 30/.7)}dialog .d{display:flex;gap:8px;margin-top:14px}dialog .d .btn{flex:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<div id="masuk" hidden><form id="fm" autocomplete="off">
+ <span class="lg" role="img" aria-label="Logo maahad"></span><h1>Unit disiplin, akhlaq dan adab</h1>
+ <label for="nama">Nama guru</label><input id="nama" placeholder="cth. Ustaz Ahmad" maxlength="60">
+ <label for="pin">PIN guru</label><input id="pin" type="password" inputmode="numeric" maxlength="12">
+ <p class="err" id="ferr" role="alert"></p>
+ <button class="btn pri" id="bg">Masuk sebagai guru</button><button class="btn" type="button" id="bp">Jadikan tablet pagar</button>
+</form></div>
+
+<div id="guru" hidden>
+ <header class="top"><div class="r"><span class="lg" role="img" aria-label="Logo maahad"></span><div><h1>Unit disiplin, akhlaq dan adab</h1><span id="siapa"></span></div><button class="k" id="keluar">Keluar</button></div>
+ <nav class="tabs" role="tablist"><button role="tab" data-v="h" aria-selected="true">Kehadiran</button><button role="tab" data-v="r" aria-selected="false">Rekod pelajar</button></nav></header>
+ <main class="isi">
+  <section id="v-h"><button class="besar" id="imbasH">Imbas kehadiran</button><div id="kH"></div><div id="hasH" aria-live="polite"></div>
+   <p class="m">Dekatkan kad pelajar satu demi satu. Kamera kekal terbuka sehingga ditutup.</p>
+   <div class="m atau">Tiada kad?</div><input class="cari" id="cH" placeholder="Cari nama pelajar…" aria-label="Cari nama pelajar"><div class="hits" id="hH"></div></section>
+  <section id="v-r" hidden>
+   <div id="pilih"><button class="besar" id="imbasR">Imbas kad pelajar</button><div id="kR"></div><div id="hasR" aria-live="polite"></div>
+    <div class="m atau">atau cari nama</div><input class="cari" id="cR" placeholder="Cari nama pelajar…" aria-label="Cari nama pelajar"><div class="hits" id="hR"></div></div>
+   <div class="kd" id="borang" hidden><div class="nm" id="bn"></div><div class="m" id="bk"></div>
+    <div class="dua"><button id="jk" aria-pressed="true">Kesalahan</button><button id="jb" aria-pressed="false">Kebaikan</button></div>
+    <div id="pk"></div>
+    <label for="kom"><b>Komen</b> <span class="m">Boleh dibaca oleh ibu bapa. Jangan sebut nama pelajar lain.</span></label><textarea id="kom" rows="3" maxlength="300" style="margin-top:6px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn pri" id="hantarB" style="flex:1">Hantar</button><button class="btn" id="batalB">Batal</button></div></div>
+  </section>
+  <p class="m gar" data-gar></p><label class="btn" for="gmb" style="display:inline-flex;align-items:center">Ambil gambar kad</label><input class="amb" id="gmb" type="file" accept="image/*" capture="environment"> <span class="m">Jika kamera tidak boleh dibuka.</span>
+ </main></div>
+
+<div id="pagar" hidden><div class="a"><span class="lg"></span><h1 id="psek"></h1><div id="jam"></div></div>
+ <div class="t"><div id="kP"></div><div class="ar" id="arah">Tunjukkan kod QR pada kad kepada kamera</div></div>
+ <div class="f"><span id="bil"></span><span data-gar></span><span style="display:flex;gap:8px"><button id="tukar">Tukar kamera</button><button id="pkeluar">Keluar</button></span></div>
+ <div id="kep" hidden aria-live="assertive"></div></div>
+
+<dialog id="dp"><form method="dialog" id="fp"><h2>Keluar dari mod tablet</h2><label for="pin2" class="m">PIN guru</label><input id="pin2" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><p class="err" id="perr" role="alert"></p><div class="d"><button class="btn pri" value="ok">Keluar</button><button class="btn" type="button" id="pb">Batal</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="jsQR.js"></script><script src="tetapan.js"></script>
+<script>
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SERIUS=['Bergaduh','Merokok','Berkata kesat','Berakhlak buruk'],RINGAN=['Ponteng','Tidur dalam kelas','Tidak siap kerja rumah','Pakaian tidak kemas','Rambut tidak kemas','Lain-lain'];
+const BAIK=['Membantu guru','Membantu rakan','Awal solat berjemaah','Menjadi imam atau bilal','Membaca al-Quran masa lapang','Menyemak hafazan rakan','Menjaga kebersihan','Mengemas kelas atau surau','Menyusun kasut atau selipar','Memberi salam dan hormat tetamu','Menegur rakan dengan baik','Memulangkan barang dijumpai','Menderma atau berkongsi','Lain-lain'];
+const SIKAP=['Jujur','Amanah','Bersopan santun','Hormat guru','Rajin berusaha','Berdisiplin'];
+const baca=(k,z)=>{try{return JSON.parse(localStorage.getItem(k))??z}catch(e){return z}},tulis=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* A: sesi peranti, Q: rekod yang belum sampai ke pelayan, M: pelajar mengikut ID, T: kehadiran hari ini */
+let A=baca('mtbz-guru',{}),Q=baca('mtbz-baris',[]),M={},T={},hari='';
+const srv=async(f,...a)=>{if(!window.API)throw new Error('BELUM');const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+ try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f,a}),signal:c.signal})).json();if(r.ralat)throw new Error(r.ralat);return r.d}finally{clearTimeout(t)}};
+const kod=e=>(/PIN_SEMULA|PIN_LALAI|PIN_SALAH|TUNGGU|BELUM/.exec(String(e&&e.message||e))||[''])[0];
+/* jam ikut pelayan, zon Malaysia, supaya jam peranti yang salah tidak menjejaskan rekod */
+const kini=()=>new Date(Date.now()+(A.beza||0)+288e5).toISOString(),tkh=()=>kini().slice(0,10),msa=()=>kini().slice(11,16);
+const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),2800)};
+const idBaru=()=>Date.now().toString(36)+[...crypto.getRandomValues(new Uint8Array(6))].map(n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
+
+function terima(d,t){A.beza=d.kini-Date.now();A.pelajar=d.pelajar;A.lewat=d.lewat;A.sekolah=d.sekolah;if(d.token)A.token=d.token;
+ hari=d.hari;T={...d.hadir};Q.filter(o=>o.jenis==='Kehadiran'&&o.tarikh===hari).forEach(o=>{if(!T[o.sid])T[o.sid]=[o.masa>=A.lewat?'L':'H',o.masa]});tulis('mtbz-guru',A);sedia()}
+function sedia(){M=Object.fromEntries((A.pelajar||[]).map(r=>[r[0],{id:r[0],nama:r[1],kelas:r[2]}]));$('#psek').textContent=A.sekolah||'';bilang()}
+function bilang(){if(hari!==tkh()){hari=tkh();T={}}const n=Object.keys(T).filter(i=>M[i]).length;$('#bil').textContent=n+' / '+Object.keys(M).length+' sudah sampai';
+ document.querySelectorAll('[data-gar]').forEach(x=>x.textContent=Q.length?Q.length+' rekod menunggu internet':'Semua rekod sudah dihantar')}
+function papar(){$('#masuk').hidden=!!A.token;$('#guru').hidden=!(A.token&&A.mod!=='pagar');$('#pagar').hidden=!(A.token&&A.mod==='pagar');$('#siapa').textContent=A.nama||'';if(A.token){sedia();if(A.mod==='pagar')mulaPagar()}else{$('#nama').value=A.nama||''}}
+
+/* ---- masuk ---- */
+const PESAN={BELUM:'Aplikasi belum disambungkan. Hubungi guru disiplin.',PIN_SALAH:'PIN salah. Cuba lagi.',TUNGGU:'Terlalu banyak cubaan. Tunggu 10 minit.',PIN_LALAI:'PIN asal belum ditukar. Tukar PIN guru dalam fail Rekod guru, tab Tetapan, sel B1 (sekurang-kurangnya 6 digit).'};
+let bz=false;
+async function login(mod){if(bz)return;const nama=$('#nama').value.trim(),pin=$('#pin').value.trim(),er=$('#ferr');
+ if(mod==='guru'&&!nama){er.textContent='Isi nama guru dahulu.';return $('#nama').focus()}if(!pin){er.textContent='Isi PIN guru.';return $('#pin').focus()}
+ bz=true;er.textContent='Menyemak…';bunyi();
+ try{const d=await srv('masuk',pin,mod);A.nama=nama||A.nama||'';A.mod=mod;er.textContent='';$('#pin').value='';terima(d);if(mod==='pagar')try{document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}papar();if(!Object.keys(M).length)toast('Senarai pelajar masih kosong. Admin perlu tekan Segerakkan aplikasi.');kirim()}
+ catch(e){er.textContent=PESAN[kod(e)]||'Tidak dapat menyambung. Semak internet.'}bz=false}
+$('#fm').onsubmit=e=>{e.preventDefault();login('guru')};$('#bp').onclick=()=>login('pagar');
+function logKeluar(){kamTutup();A={nama:A.nama};tulis('mtbz-guru',A);papar()}
+let kl=0;$('#keluar').onclick=()=>{if(Q.length&&Date.now()-kl>4000){kl=Date.now();return toast(Q.length+' rekod belum dihantar. Tekan sekali lagi untuk keluar; rekod kekal dalam peranti ini.')}logKeluar()};
+
+/* ---- hantar: simpan dalam peranti dahulu ---- */
+let sibuk=false;
+async function kirim(){if(sibuk||!Q.length||!A.token)return;sibuk=true;
+ try{while(Q.length){const a=Q.slice(0,50),r=await srv('hantar',A.token,a),x=new Set([...r.siap,...r.tolak]);if(!x.size)break;if(r.tolak.length)toast(r.tolak.length+' rekod ditolak. Pelajar mungkin sudah tiada dalam senarai.');Q=Q.filter(o=>!x.has(o.id));tulis('mtbz-baris',Q);bilang()}}
+ catch(e){if(kod(e)==='PIN_SEMULA'){logKeluar();$('#ferr').textContent='PIN telah ditukar. Masuk semula.'}}sibuk=false;bilang()}
+function tambah(o){Q.push({id:idBaru(),tarikh:tkh(),masa:msa(),guru:A.nama||'',komen:'',...o});tulis('mtbz-baris',Q);bilang();kirim()}
+async function segarkan(){if(!A.token)return;try{terima(await srv('segar',A.token))}catch(e){if(kod(e)==='PIN_SEMULA'){logKeluar();$('#ferr').textContent='PIN telah ditukar. Masuk semula.'}}}
+setInterval(kirim,15000);setInterval(segarkan,300000);addEventListener('online',kirim);
+
+/* ---- bunyi ---- */
+let ac=null;function bunyi(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}addEventListener('pointerdown',bunyi);
+function bip(s){try{navigator.vibrate&&navigator.vibrate(s==='H'?80:[80,60,80])}catch(e){}if(!ac)return;const n=s==='H'?1:2,f={H:1050,L:660,S:500,X:280}[s];for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.18);o.stop(ac.currentTime+i*.18+.13)}}
+
+/* ---- kamera ---- */
+let strim=null,raf=0,akh='',akhT=0,cb=null,kunciS=null,tick=0;const cv=document.createElement('canvas');cv.width=cv.height=480;const cx=cv.getContext('2d',{willReadFrequently:true});
+function kamTutup(){cancelAnimationFrame(raf);if(strim)strim.getTracks().forEach(t=>t.stop());strim=null;cb=null;['#kH','#kR','#kP'].forEach(q=>$(q).innerHTML='');$('#imbasH').hidden=$('#imbasR').hidden=false;try{kunciS&&kunciS.release()}catch(e){}kunciS=null}
+async function kamBuka(tmpt,arah,f,tutup){kamTutup();const k=$(tmpt);
+ k.innerHTML=`<div class="kam${arah==='user'?' cermin':''}"><video playsinline muted autoplay></video><i></i>${tutup?'<div class="bt"><button class="btn" data-kt>Tutup</button><button class="btn" data-kx>Tukar kamera</button></div>':''}</div>`;
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:arah,width:{ideal:1280},height:{ideal:720}}});if(!k.firstChild){s.getTracks().forEach(t=>t.stop());return false}
+  strim=s;cb=f;akh='';const v=k.querySelector('video');v.srcObject=s;await v.play();try{kunciS=await navigator.wakeLock.request('screen')}catch(e){}
+  const g=t=>{if(!strim)return;raf=requestAnimationFrame(g);if(t-tick<110||v.readyState<2||!window.jsQR)return;tick=t;const z=Math.min(v.videoWidth,v.videoHeight);if(!z)return;cx.drawImage(v,(v.videoWidth-z)/2,(v.videoHeight-z)/2,z,z,0,0,480,480);
+   const r=jsQR(cx.getImageData(0,0,480,480).data,480,480,{inversionAttempts:'dontInvert'});if(!r||!r.data)return;if(r.data===akh&&t-akhT<4000){akhT=t;return}akh=r.data;akhT=t;cb&&cb(r.data)};raf=requestAnimationFrame(g);return true}
+ catch(e){k.innerHTML='';toast(e&&e.name==='NotFoundError'?'Tiada kamera dijumpai.':'Kamera belum dibenarkan. Benarkan kamera dalam tetapan pelayar.');return false}}
+const cari=c=>M[String(c).trim().replace('RDQ:','')];
+/* kehadiran: pulangkan status untuk dipaparkan */
+function hadir(p){bilang();const l=T[p.id];if(l)return {s:'S',t:'Sudah diimbas',m:l[1]};const m=msa(),s=m>=A.lewat?'L':'H';T[p.id]=[s,m];tambah({sid:p.id,jenis:'Kehadiran',masa:m});return {s,t:s==='L'?'Lewat':'Hadir',m}}
+
+/* ---- paparan guru ---- */
+let arahG='environment';
+const hasil=(q,s,a,b)=>$(q).innerHTML=`<div class="has ${s}"><b>${esc(a)}</b>${esc(b)}</div>`;
+function hG(p){if(!p){bip('X');return hasil('#hasH','X','Kad tidak dikenali','Kod ini bukan kad pelajar dalam senarai.')}const r=hadir(p);bip(r.s);hasil('#hasH',r.s,p.nama,p.kelas+' · '+r.t+' · '+r.m)}
+const mulaH=async()=>{$('#imbasH').hidden=true;if(!await kamBuka('#kH',arahG,c=>hG(cari(c)),true))$('#imbasH').hidden=false;else $('#imbasH').hidden=true};
+const rG=c=>{const p=cari(c);if(!p){bip('X');return hasil('#hasR','X','Kad tidak dikenali','Kod ini bukan kad pelajar dalam senarai.')}bip('H');kamTutup();buka(p)};
+const mulaR=async()=>{if(await kamBuka('#kR',arahG,rG,true))$('#imbasR').hidden=true};
+$('#imbasH').onclick=mulaH;$('#imbasR').onclick=mulaR;
+$('.isi').addEventListener('click',e=>{if(e.target.closest('[data-kt]'))kamTutup();if(e.target.closest('[data-kx]')){arahG=arahG==='user'?'environment':'user';$('#v-r').hidden?mulaH():mulaR()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{kamTutup();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#v-h').hidden=b.dataset.v!=='h';$('#v-r').hidden=b.dataset.v!=='r'});
+[['#cH','#hH',p=>hG(p)],['#cR','#hR',p=>{kamTutup();buka(p)}]].forEach(([c,h,f])=>{$(c).oninput=()=>{const q=$(c).value.trim().toLowerCase();const a=q.length<2?[]:Object.values(M).filter(p=>(p.nama+' '+p.kelas).toLowerCase().includes(q)).slice(0,8);$(h).innerHTML=a.map(p=>`<button data-i="${esc(p.id)}"><b>${esc(p.nama)}</b> <span class="m">${esc(p.kelas)}</span></button>`).join('')||(q.length>1?'<div class="m">Tiada padanan.</div>':'')};
+ $(h).onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=M[b.dataset.i];$(c).value='';$(h).innerHTML='';if(p)f(p)}});
+$('#gmb').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!window.jsQR)return;const h=!$('#v-h').hidden;toast('Membaca kod QR…');let r=null;
+ try{const im=await createImageBitmap(f);for(const mx of [1200,700,1800]){const k=Math.min(1,mx/Math.max(im.width,im.height)),w=Math.round(im.width*k),t=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=t;const x=c.getContext('2d');x.drawImage(im,0,0,w,t);r=jsQR(x.getImageData(0,0,w,t).data,w,t);if(r&&r.data)break}}catch(x){}
+ if(!r||!r.data)return toast('Kod QR tidak dijumpai. Dekatkan kamera dan cuba lagi.');h?hG(cari(r.data)):rG(r.data)};
+/* borang kesalahan dan kebaikan */
+let kini_=null,jenis='Kesalahan',pilihan=new Set();
+const cip=(a,k)=>`<div class="ch">${a.map(c=>`<button type="button" class="${k}" data-c="${esc(c)}" aria-pressed="${pilihan.has(c)}">${esc(c)}</button>`).join('')}</div>`;
+function lukis(){$('#jk').setAttribute('aria-pressed',jenis==='Kesalahan');$('#jb').setAttribute('aria-pressed',jenis==='Kebaikan');
+ $('#pk').innerHTML=jenis==='Kesalahan'?'<h2>Kesalahan serius</h2>'+cip(SERIUS,'s')+'<h2>Kesalahan kurang serius</h2>'+cip(RINGAN,''):'<h2>Kebaikan</h2>'+cip(BAIK,'g')+'<h2>Sikap terpuji</h2>'+cip(SIKAP,'g');
+ $('#kom').placeholder=jenis==='Kesalahan'?'cth. sudah ditegur dua kali minggu ini':'cth. menolong menyusun kerusi di dewan'}
+function buka(p){kini_=p;pilihan=new Set();$('#bn').textContent=p.nama;$('#bk').textContent=p.kelas;$('#kom').value='';$('#hasR').innerHTML='';$('#pilih').hidden=true;$('#borang').hidden=false;lukis();scrollTo(0,0)}
+const tutupB=()=>{kini_=null;$('#pilih').hidden=false;$('#borang').hidden=true;scrollTo(0,0)};
+$('#jk').onclick=()=>{jenis='Kesalahan';pilihan=new Set();lukis()};$('#jb').onclick=()=>{jenis='Kebaikan';pilihan=new Set();lukis()};$('#batalB').onclick=tutupB;
+$('#pk').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(jenis==='Kesalahan')pilihan=new Set([c]);else pilihan.has(c)?pilihan.delete(c):pilihan.add(c);document.querySelectorAll('#pk [data-c]').forEach(x=>x.setAttribute('aria-pressed',pilihan.has(x.dataset.c)))};
+$('#hantarB').onclick=()=>{const k=$('#kom').value.trim();if(!kini_)return;if(!pilihan.size)return toast('Pilih '+jenis.toLowerCase()+' dahulu.');if(pilihan.size===1&&pilihan.has('Lain-lain')&&!k){toast('Tulis butirannya dalam Komen.');return $('#kom').focus()}
+ const b=(jenis==='Kesalahan'?[...pilihan]:[...BAIK,...SIKAP].filter(x=>pilihan.has(x))).join('; '),p=kini_;tambah({sid:p.id,jenis,butiran:b,komen:k});tutupB();hasil('#hasR','H',p.nama,jenis+' direkod: '+b.split('; ').join(', '))};
+
+/* ---- tablet pagar ---- */
+let kepT=0;
+async function mulaPagar(){$('#arah').textContent='Tunjukkan kod QR pada kad kepada kamera';if(!await kamBuka('#kP',A.arah||'user',c=>pG(cari(c)),false)){$('#kP').innerHTML='<button class="besar" id="pm" style="padding:0 30px;color:#1b1918">Buka kamera</button>';$('#pm').onclick=mulaPagar;$('#arah').textContent='Kamera belum dibuka'}}
+function pG(p){const r=p?hadir(p):{s:'X',t:'Kad tidak dikenali',m:''};bip(r.s);const k=$('#kep');k.className=r.s;k.innerHTML=p?`<div class="st">${esc(r.t)}</div><div class="nm">${esc(p.nama)}</div><div class="kl">${esc(p.kelas)} · ${esc(r.m)}</div>`:`<div class="st">${esc(r.t)}</div><div class="kl">Cuba sekali lagi atau jumpa guru bertugas.</div>`;k.hidden=false;clearTimeout(kepT);kepT=setTimeout(()=>k.hidden=true,p?2200:2600)}
+$('#tukar').onclick=()=>{A.arah=(A.arah||'user')==='user'?'environment':'user';tulis('mtbz-guru',A);mulaPagar()};
+$('#pkeluar').onclick=()=>{$('#pin2').value='';$('#perr').textContent='';$('#dp').showModal()};$('#pb').onclick=()=>$('#dp').close();
+$('#fp').onsubmit=async e=>{e.preventDefault();$('#perr').textContent='Menyemak…';try{await srv('masuk',$('#pin2').value.trim(),'pagar');$('#dp').close();try{document.exitFullscreen().catch(()=>{})}catch(x){}logKeluar()}catch(x){$('#perr').textContent=PESAN[kod(x)]||'Tidak dapat menyambung. Semak internet.'}};
+addEventListener('contextmenu',e=>{if(A.mod==='pagar')e.preventDefault()});
+setInterval(()=>{if(A.mod==='pagar'){$('#jam').textContent=kini().slice(11,16);if(hari!==tkh())bilang()}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(A.mod!=='pagar')kamTutup()}else{kirim();if(A.token&&A.mod==='pagar')mulaPagar()}});
+papar();segarkan();kirim();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
